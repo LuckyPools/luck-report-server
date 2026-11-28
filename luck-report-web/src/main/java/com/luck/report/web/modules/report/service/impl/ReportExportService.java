@@ -139,11 +139,11 @@ public class ReportExportService {
         } else {
             ExportConfigure configure = new ExportConfigureImpl(reportPath, parameters, outputStream);
             if (withPage) {
-                exportManager.exportExcelWithPaging(configure);
+                exportManager.exportExcel97WithPaging(configure);
             } else if (withSheet) {
-                exportManager.exportExcelWithPagingSheet(configure);
+                exportManager.exportExcel97WithPagingSheet(configure);
             } else {
-                exportManager.exportExcel(configure);
+                exportManager.exportExcel97(configure);
             }
         }
     }
