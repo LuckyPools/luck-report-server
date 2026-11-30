@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 
 /**
  * PDF导出控制器
@@ -43,16 +43,9 @@ public class ExportPdfController {
         ApiResponse resp = HttpUtils.getResponse();
         ReportDefinition definition = reportExportService.getPreviewDefinition(mode, reportPath);
         String reportName = DownloadUtils.resolveReportName(designerService, reportPath);
-        DownloadUtils.buildDownloadHeader(resp, reportName, pdfName, ".pdf");
-        OutputStream outputStream = resp.getOutputStream();
-        try {
-            reportExportService.buildPdf(reportPath, mode, paperJson, req, outputStream, definition);
-        } finally {
-            if (outputStream != null) {
-                outputStream.flush();
-                outputStream.close();
-            }
-        }
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        reportExportService.buildPdf(reportPath, mode, paperJson, req, buffer, definition);
+        DownloadUtils.writeAttachment(resp, reportName, pdfName, ".pdf", buffer);
     }
 
     /**
@@ -65,15 +58,8 @@ public class ExportPdfController {
         ApiRequest req = HttpUtils.getRequest();
         ApiResponse resp = HttpUtils.getResponse();
         ReportDefinition definition = reportExportService.getPreviewDefinition(mode, reportPath);
-        resp.setContentType("application/pdf");
-        OutputStream outputStream = resp.getOutputStream();
-        try {
-            reportExportService.buildPdf(reportPath, mode, paperJson, req, outputStream, definition);
-        } finally {
-            if (outputStream != null) {
-                outputStream.flush();
-                outputStream.close();
-            }
-        }
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        reportExportService.buildPdf(reportPath, mode, paperJson, req, buffer, definition);
+        DownloadUtils.writeBody(resp, "application/pdf", buffer);
     }
 }
