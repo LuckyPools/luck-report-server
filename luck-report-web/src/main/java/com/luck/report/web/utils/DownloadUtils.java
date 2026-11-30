@@ -1,12 +1,13 @@
 package com.luck.report.web.utils;
 
-import com.luck.report.web.common.domain.enums.HttpCodeEnum;
-import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
 import com.luck.report.web.modules.report.service.impl.DesignerService;
 import org.apache.commons.lang3.StringUtils;
 
 import com.luck.report.infra.modules.servlet.provider.ApiResponse;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -81,6 +82,46 @@ public class DownloadUtils {
         }
 
         return downloadFileName;
+    }
+
+    /**
+     * 写出下载附件
+     *
+     * @param response       HTTP 响应
+     * @param reportFileName 报表文件名
+     * @param fileName       用户指定文件名，可为空
+     * @param extName        扩展名（如 .pdf）
+     * @param buffer         导出内容
+     */
+    public static void writeAttachment(ApiResponse response, String reportFileName, String fileName,
+                                       String extName, ByteArrayOutputStream buffer) throws IOException {
+        buildDownloadHeader(response, reportFileName, fileName, extName);
+        writeBufferToResponse(response, buffer);
+    }
+
+    /**
+     * 写出响应正文
+     *
+     * @param response    HTTP 响应
+     * @param contentType 响应 Content-Type
+     * @param buffer      导出内容
+     */
+    public static void writeBody(ApiResponse response, String contentType, ByteArrayOutputStream buffer)
+            throws IOException {
+        response.setContentType(contentType);
+        writeBufferToResponse(response, buffer);
+    }
+
+    /**
+     * 将导出内容写入响应流
+     *
+     * @param response HTTP 响应
+     * @param buffer   导出内容
+     */
+    private static void writeBufferToResponse(ApiResponse response, ByteArrayOutputStream buffer) throws IOException {
+        OutputStream out = response.getOutputStream();
+        buffer.writeTo(out);
+        out.flush();
     }
 
 }

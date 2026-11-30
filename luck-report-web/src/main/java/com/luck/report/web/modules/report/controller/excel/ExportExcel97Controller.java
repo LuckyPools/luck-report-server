@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 
 /**
  * Excel 97-2003导出控制器
@@ -58,18 +58,16 @@ public class ExportExcel97Controller {
         buildExcel(reportPath, mode, excelName, req, resp, false, true);
     }
 
+    /**
+     * 导出 Excel97
+     */
     private void buildExcel(String reportPath, String mode, String excelName,
                             ApiRequest req, ApiResponse resp,
                             boolean withPage, boolean withSheet) throws IOException {
         ReportDefinition definition = reportExportService.getPreviewDefinition(mode, reportPath);
         String reportName = DownloadUtils.resolveReportName(designerService, reportPath);
-        DownloadUtils.buildDownloadHeader(resp, reportName, excelName, ".xls");
-        OutputStream outputStream = resp.getOutputStream();
-        try {
-            reportExportService.buildExcel97(reportPath, mode, req, outputStream, withPage, withSheet, definition);
-        } finally {
-            outputStream.flush();
-            outputStream.close();
-        }
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        reportExportService.buildExcel97(reportPath, mode, req, buffer, withPage, withSheet, definition);
+        DownloadUtils.writeAttachment(resp, reportName, excelName, ".xls", buffer);
     }
 }

@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 
 /**
  * Word导出控制器
@@ -42,13 +42,8 @@ public class ExportWordController {
         ApiResponse resp = HttpUtils.getResponse();
         ReportDefinition definition = reportExportService.getPreviewDefinition(mode, reportPath);
         String reportName = DownloadUtils.resolveReportName(designerService, reportPath);
-        DownloadUtils.buildDownloadHeader(resp, reportName, wordName, ".docx");
-        OutputStream outputStream = resp.getOutputStream();
-        try {
-            reportExportService.buildWord(reportPath, mode, req, outputStream, definition);
-        } finally {
-            outputStream.flush();
-            outputStream.close();
-        }
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        reportExportService.buildWord(reportPath, mode, req, buffer, definition);
+        DownloadUtils.writeAttachment(resp, reportName, wordName, ".docx", buffer);
     }
 }
