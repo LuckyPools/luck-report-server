@@ -15,14 +15,17 @@
  ******************************************************************************/
 package com.luck.report.core.utils;
 
+import com.luck.report.core.Utils;
 import com.luck.report.core.exception.ReportComputeException;
 import com.luck.report.core.image.ChartImageProcessor;
+import com.luck.report.core.image.ImageFileType;
 import com.luck.report.core.image.ImageLoadStats;
 import com.luck.report.core.image.ImageOutputSize;
 import com.luck.report.core.image.ImageProcessor;
 import com.luck.report.core.image.ImageType;
 import com.luck.report.core.image.StaticImageProcessor;
 import org.apache.commons.io.IOUtils;
+import org.springframework.context.ApplicationContext;
 
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReadParam;
@@ -35,10 +38,16 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Base64;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map;
+import java.util.logging.Logger;
 
 /**
  * @author Jacky.gao
@@ -46,13 +55,28 @@ import java.util.Map;
  */
 public class ImageUtils {
     /**
-     * 解码/缩放后长边上限，避免超大图 BufferedImage 占满堆。
+     * 解码/缩放后长边上限，避免超大图占满堆
      */
     public static final int DEFAULT_MAX_IMAGE_EDGE = 1920;
+
+    /**
+     * 内置默认图 classpath
+     */
+    public static final String IMAGE_NOT_EXIST_PATH = "classpath:images/image-not-exist.jpg";
+
+    private static final Logger log = Logger.getGlobal();
+
+    private static final Map<String, ImageFileType> IMAGE_FILE_TYPE_BY_EXTENSION;
 
     private static Map<ImageType, ImageProcessor<?>> imageProcessorMap = new HashMap<ImageType, ImageProcessor<?>>();
 
     static {
+        Map<String, ImageFileType> byExtension = new HashMap<String, ImageFileType>();
+        for (ImageFileType type : ImageFileType.values()) {
+            byExtension.put(type.getExtension(), type);
+        }
+        IMAGE_FILE_TYPE_BY_EXTENSION = Collections.unmodifiableMap(byExtension);
+
         StaticImageProcessor staticImageProcessor = new StaticImageProcessor();
         imageProcessorMap.put(ImageType.image, staticImageProcessor);
         ChartImageProcessor chartImageProcessor = new ChartImageProcessor();
@@ -65,7 +89,90 @@ public class ImageUtils {
     }
 
     /**
-     * 根据源图尺寸与请求尺寸计算输出尺寸，并按 maxEdge 限制长边。
+     * 从路径提取扩展名（小写、不含点）；忽略 query/fragment，无法解析返回 null
+     */
+    public static String extractExtension(String path) {
+        if (path == null) {
+            return null;
+        }
+        String cleaned = path.trim();
+        if (cleaned.isEmpty()) {
+            return null;
+        }
+        int query = cleaned.indexOf('?');
+        if (query >= 0) {
+            cleaned = cleaned.substring(0, query);
+        }
+        int hash = cleaned.indexOf('#');
+        if (hash >= 0) {
+            cleaned = cleaned.substring(0, hash);
+        }
+        int slash = Math.max(cleaned.lastIndexOf('/'), cleaned.lastIndexOf('\\'));
+        String name = slash >= 0 ? cleaned.substring(slash + 1) : cleaned;
+        int dot = name.lastIndexOf('.');
+        if (dot < 0 || dot == name.length() - 1) {
+            return null;
+        }
+        return name.substring(dot + 1).toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * 按扩展名查找图片类型，未知返回 null
+     */
+    public static ImageFileType getImageFileTypeByExtension(String extension) {
+        if (extension == null || extension.isEmpty()) {
+            return null;
+        }
+        return IMAGE_FILE_TYPE_BY_EXTENSION.get(extension.toLowerCase(Locale.ROOT));
+    }
+
+    /**
+     * 从路径解析图片类型，无法解析返回 null
+     */
+    public static ImageFileType getImageFileType(String path) {
+        return getImageFileTypeByExtension(extractExtension(path));
+    }
+
+    /**
+     * data URI 用 MIME：内容确为 SVG 时用 svg+xml，否则与编码结果一致为 image/png
+     */
+    public static String getMimeType(String path, String base64Data) {
+        if (getImageFileType(path) == ImageFileType.SVG && isSvgBase64(base64Data)) {
+            return ImageFileType.SVG.getMimeType();
+        }
+        return ImageFileType.PNG.getMimeType();
+    }
+
+    /**
+     * 校验图片路径扩展名，非法则抛出
+     */
+    public static void validatePath(String path) {
+        if (getImageFileType(path) == null) {
+            throw new ReportComputeException("Only image file extensions are allowed for image path: " + path);
+        }
+    }
+
+    /**
+     * 拼 web 根下本地图片路径，normalize 后不得逃出根目录
+     */
+    public static Path buildLocalPath(String baseWebPath, String userPath) {
+        if (baseWebPath == null || baseWebPath.isEmpty()) {
+            throw new ReportComputeException("Web root path is unavailable for local image loading.");
+        }
+        if (userPath == null || userPath.isEmpty()) {
+            throw new ReportComputeException("Image path is empty.");
+        }
+        Path base = Paths.get(baseWebPath).toAbsolutePath().normalize();
+        String relative = userPath.startsWith("/") ? userPath.substring(1) : userPath;
+        Path localPath = base.resolve(relative).normalize();
+        if (!localPath.startsWith(base)) {
+            throw new ReportComputeException("Image path escapes web root: " + userPath);
+        }
+        return localPath;
+    }
+
+    /**
+     * 按源图与请求尺寸计算输出尺寸，并按 maxEdge 限制长边
      */
     public static ImageOutputSize computeOutputSize(int srcWidth, int srcHeight, int reqWidth, int reqHeight, int maxEdge) {
         int targetWidth = reqWidth > 0 ? reqWidth : srcWidth;
@@ -88,7 +195,7 @@ public class ImageUtils {
     }
 
     /**
-     * 将base64编码的图片按指定宽高缩放后返回新的base64数据。未指定宽高时，若源图超过 {@link #DEFAULT_MAX_IMAGE_EDGE} 仍会等比缩小。
+     * 按宽高缩放 base64 图片；未指定宽高时，超过 {@link #DEFAULT_MAX_IMAGE_EDGE} 仍会等比缩小
      */
     public static String scaleBase64Image(String base64Data, int width, int height) {
         String cacheKey = "base64|" + width + "x" + height + "|" + Integer.toHexString(base64Data.hashCode())
@@ -120,9 +227,35 @@ public class ImageUtils {
         if (targetProcessor == null) {
             throw new ReportComputeException("Unknow image type :" + type);
         }
-        InputStream inputStream = targetProcessor.getImage(data);
+        InputStream inputStream = null;
         try {
+            inputStream = targetProcessor.getImage(data);
             byte[] raw = IOUtils.toByteArray(inputStream);
+            String encoded = encodeImageBytes(raw, width, height);
+            putToCache(cacheKey, encoded);
+            return encoded;
+        } catch (ReportComputeException ex) {
+            log.warning("Image [" + data + "] invalid, use default image. cause=" + ex.getMessage());
+            return getDefaultImageBase64(width, height, cacheKey);
+        } catch (Exception ex) {
+            throw new ReportComputeException(ex);
+        } finally {
+            IOUtils.closeQuietly(inputStream);
+        }
+    }
+
+    /**
+     * 将内置默认图编码为 base64
+     */
+    private static String getDefaultImageBase64(int width, int height, String cacheKey) {
+        InputStream defaultImage = null;
+        try {
+            ApplicationContext applicationContext = Utils.getApplicationContext();
+            if (applicationContext == null) {
+                throw new ReportComputeException("ApplicationContext is unavailable for default image.");
+            }
+            defaultImage = applicationContext.getResource(IMAGE_NOT_EXIST_PATH).getInputStream();
+            byte[] raw = IOUtils.toByteArray(defaultImage);
             String encoded = encodeImageBytes(raw, width, height);
             putToCache(cacheKey, encoded);
             return encoded;
@@ -131,7 +264,7 @@ public class ImageUtils {
         } catch (Exception ex) {
             throw new ReportComputeException(ex);
         } finally {
-            IOUtils.closeQuietly(inputStream);
+            IOUtils.closeQuietly(defaultImage);
         }
     }
 
@@ -150,16 +283,16 @@ public class ImageUtils {
     private static String encodeImageBytes(byte[] raw, int reqWidth, int reqHeight) throws Exception {
         ImageOutputSize dimension = readDimension(raw);
         if (dimension == null) {
-            return Base64.getEncoder().encodeToString(raw);
+            if (isSvgData(raw)) {
+                return Base64.getEncoder().encodeToString(raw);
+            }
+            throw new ReportComputeException("Image data is not a decodable image format.");
         }
         int srcW = dimension.getWidth();
         int srcH = dimension.getHeight();
         ImageOutputSize outputSize = computeOutputSize(srcW, srcH, reqWidth, reqHeight, DEFAULT_MAX_IMAGE_EDGE);
         int outW = outputSize.getWidth();
         int outH = outputSize.getHeight();
-        if (outW == srcW && outH == srcH && reqWidth <= 0 && reqHeight <= 0) {
-            return Base64.getEncoder().encodeToString(raw);
-        }
         BufferedImage source = readImageWithSubsample(raw, srcW, srcH, outputSize);
         try {
             BufferedImage target = source;
@@ -193,12 +326,16 @@ public class ImageUtils {
         return output;
     }
 
-    private static ImageOutputSize readDimension(byte[] raw) throws Exception {
-        ImageInputStream imageInput = ImageIO.createImageInputStream(new ByteArrayInputStream(raw));
-        if (imageInput == null) {
+    private static ImageOutputSize readDimension(byte[] raw) {
+        if (raw == null || raw.length == 0) {
             return null;
         }
+        ImageInputStream imageInput = null;
         try {
+            imageInput = ImageIO.createImageInputStream(new ByteArrayInputStream(raw));
+            if (imageInput == null) {
+                return null;
+            }
             Iterator<ImageReader> readers = ImageIO.getImageReaders(imageInput);
             if (!readers.hasNext()) {
                 return null;
@@ -206,13 +343,59 @@ public class ImageUtils {
             ImageReader reader = readers.next();
             try {
                 reader.setInput(imageInput, true, true);
-                return new ImageOutputSize(reader.getWidth(0), reader.getHeight(0));
+                int width = reader.getWidth(0);
+                int height = reader.getHeight(0);
+                if (width <= 0 || height <= 0) {
+                    return null;
+                }
+                return new ImageOutputSize(width, height);
             } finally {
                 reader.dispose();
             }
+        } catch (Exception ex) {
+            return null;
         } finally {
-            imageInput.close();
+            if (imageInput != null) {
+                try {
+                    imageInput.close();
+                } catch (Exception ignored) {
+                }
+            }
         }
+    }
+
+    /**
+     * base64 内容是否为 SVG（只解码文件头，避免大图整段解码）
+     */
+    private static boolean isSvgBase64(String base64Data) {
+        if (base64Data == null || base64Data.isEmpty()) {
+            return false;
+        }
+        try {
+            String chunk = base64Data.length() > 400 ? base64Data.substring(0, 400) : base64Data;
+            int pad = chunk.length() % 4;
+            if (pad != 0) {
+                chunk = chunk.substring(0, chunk.length() - pad);
+            }
+            if (chunk.isEmpty()) {
+                return false;
+            }
+            return isSvgData(Base64.getDecoder().decode(chunk));
+        } catch (RuntimeException ex) {
+            return false;
+        }
+    }
+
+    /**
+     * 是否为 SVG 文本（ImageIO 无法按位图解码）
+     */
+    private static boolean isSvgData(byte[] raw) {
+        if (raw == null || raw.length < 4) {
+            return false;
+        }
+        int len = Math.min(raw.length, 256);
+        String head = new String(raw, 0, len, StandardCharsets.UTF_8).trim().toLowerCase(Locale.ROOT);
+        return (head.startsWith("<?xml") && head.contains("<svg")) || head.startsWith("<svg");
     }
 
     private static BufferedImage readImageWithSubsample(byte[] raw, int srcWidth, int srcHeight, ImageOutputSize outputSize)

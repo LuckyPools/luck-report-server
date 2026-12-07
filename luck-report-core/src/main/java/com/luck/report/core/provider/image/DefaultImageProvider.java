@@ -16,6 +16,7 @@
 package com.luck.report.core.provider.image;
 
 import com.luck.report.core.exception.ReportComputeException;
+import com.luck.report.core.utils.ImageUtils;
 import com.luck.report.infra.modules.servlet.provider.ApiRequest;
 import com.luck.report.infra.modules.servlet.utils.HttpUtils;
 import org.springframework.beans.BeansException;
@@ -27,6 +28,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.nio.file.Path;
 
 /**
  * @author Jacky.gao
@@ -38,13 +40,13 @@ public class DefaultImageProvider implements ImageProvider, ApplicationContextAw
 
     @Override
     public InputStream getImage(String path) {
+        ImageUtils.validatePath(path);
         try {
             if (path.startsWith(ResourceUtils.CLASSPATH_URL_PREFIX) || path.startsWith("/WEB-INF")) {
                 return applicationContext.getResource(path).getInputStream();
-            } else {
-                path = baseWebPath + path;
-                return new FileInputStream(path);
             }
+            Path localPath = ImageUtils.buildLocalPath(baseWebPath, path);
+            return new FileInputStream(localPath.toFile());
         } catch (IOException e) {
             throw new ReportComputeException(e);
         }
@@ -62,7 +64,7 @@ public class DefaultImageProvider implements ImageProvider, ApplicationContextAw
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        baseWebPath = resolveWebPathFromContext(applicationContext);
+        baseWebPath = getWebPathFromContext(applicationContext);
         if (baseWebPath == null) {
             try {
                 ApiRequest request = HttpUtils.getRequest();
@@ -79,12 +81,9 @@ public class DefaultImageProvider implements ImageProvider, ApplicationContextAw
     }
 
     /**
-     * 通过反射从 WebApplicationContext 获取 baseWebPath。兼容 javax.servlet（Spring Boot 2）和 jakarta.servlet（Spring Boot 3），避免编译时依赖具体的 Servlet API。
-     *
-     * @param ctx ApplicationContext
-     * @return web 应用根路径，获取失败返回 null
+     * 从 WebApplicationContext 反射取 web 根路径，失败返回 null
      */
-    private String resolveWebPathFromContext(ApplicationContext ctx) {
+    private String getWebPathFromContext(ApplicationContext ctx) {
         try {
             Class<?> wacClass = Class.forName(
                     "org.springframework.web.context.WebApplicationContext");
