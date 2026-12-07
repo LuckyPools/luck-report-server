@@ -28,6 +28,7 @@ import com.luck.report.core.expression.model.data.ExpressionData;
 import com.luck.report.core.expression.model.data.ObjectExpressionData;
 import com.luck.report.core.expression.model.data.ObjectListExpressionData;
 import com.luck.report.core.expression.utils.ExpressionReturns;
+import com.luck.report.core.utils.ImageUtils;
 import com.luck.report.core.model.*;
 import com.luck.report.core.utils.HtmlRowHeightUtils;
 import com.luck.report.core.utils.NumberUtils;
@@ -215,16 +216,7 @@ public class HtmlProducer {
                 }
                 if (obj instanceof Image) {
                     Image img = (Image) obj;
-                    String path = img.getPath();
-                    String imageType = "image/png";
-                    if (StringUtils.isNotBlank(path)) {
-                        path = path.toLowerCase();
-                        if (path.endsWith(".jpg") || path.endsWith(".jpeg")) {
-                            imageType = "image/jpeg";
-                        } else if (path.endsWith(".gif")) {
-                            imageType = "image/gif";
-                        }
-                    }
+                    String imageType = ImageUtils.getMimeType(img.getPath(), img.getBase64Data());
                     sb.append("<img src=\"data:" + imageType + ";base64," + img.getBase64Data() + "\"");
                     sb.append(">");
                 } else if (obj instanceof ChartData) {
