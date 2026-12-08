@@ -128,8 +128,9 @@ java -jar luck-report-pub/target/luck-report-pub.jar
 │   ├── luck-report-postgresql-vector/
 │   ├── luck-report-milvus-vector/
 │   └── luck-report-chroma-vector/    # 向量库插件（知识库相关，按需启用）
-├── luck-report-spring-boot2-starter/ # Spring Boot 2.x 适配
-├── luck-report-spring-boot3-starter/ # Spring Boot 3.x 适配
+├── luck-report-starter/              # Spring Boot 启动包
+│   ├── luck-report-spring-boot2-starter/ # Spring Boot 2.x 适配
+│   └── luck-report-spring-boot3-starter/ # Spring Boot 3.x 适配
 ├── luck-report-pub/                  # 可独立运行的启动模块（本地体验入口）
 ├── sql/                              # 建表与向量库初始化脚本
 │   ├── relation/                     # 业务库表（mysql / pgsql / oracle / sqlserver）
