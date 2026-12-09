@@ -50,8 +50,7 @@
         <module>luck-report-font</module>
         <module>luck-report-pub</module>
         <module>luck-report-plugins</module>
-        <module>luck-report-spring-boot2-starter</module>
-        <module>luck-report-spring-boot3-starter</module>
+        <module>luck-report-starter</module>
     </modules>
 
     <properties>
