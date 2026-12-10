@@ -118,23 +118,23 @@ java -jar luck-report-pub/target/luck-report-pub.jar
 
 ```text
 .
-├── luck-report-core/                 # 报表计算、表达式、导出等核心引擎
-├── luck-report-web/                  # Web 接口、设计器/预览页面资源、业务服务
-├── luck-report-jdbc/                 # JDBC 访问封装
-├── luck-report-font/                 # 内置字体资源
-├── luck-report-plugins/              # 可选插件
-│   ├── luck-report-infra/            # 基础设施（缓存、Servlet 适配等）
-│   ├── luck-report-redis/            # Redis 缓存扩展
+├── luck-report-core/                     # 报表计算、表达式、导出等核心引擎
+├── luck-report-web/                      # Web 接口、设计器/预览页面资源、业务服务
+├── luck-report-jdbc/                     # JDBC 访问封装
+├── luck-report-font/                     # 内置字体资源
+├── luck-report-plugins/                  # 可选插件
+│   ├── luck-report-infra/                # 基础设施（缓存、Servlet 适配等）
+│   ├── luck-report-redis/                # Redis 缓存扩展
 │   ├── luck-report-postgresql-vector/
 │   ├── luck-report-milvus-vector/
-│   └── luck-report-chroma-vector/    # 向量库插件（知识库相关，按需启用）
-├── luck-report-starter/              # Spring Boot 启动包
+│   └── luck-report-chroma-vector/        # 向量库插件（知识库相关，按需启用）
+├── luck-report-starter/                  # Spring Boot 启动包
 │   ├── luck-report-spring-boot2-starter/ # Spring Boot 2.x 适配
 │   └── luck-report-spring-boot3-starter/ # Spring Boot 3.x 适配
-├── luck-report-pub/                  # 可独立运行的启动模块（本地体验入口）
-├── sql/                              # 建表与向量库初始化脚本
-│   ├── relation/                     # 业务库表（mysql / pgsql / oracle / sqlserver）
-│   └── vector/                       # 向量库相关脚本
+├── luck-report-pub/                      # 可独立运行的启动模块（本地体验入口）
+├── sql/                                  # 建表与向量库初始化脚本
+│   ├── relation/                         # 业务库表（mysql / pgsql / oracle / sqlserver）
+│   └── vector/                           # 向量库相关脚本
 └── pom.xml
 ```
 

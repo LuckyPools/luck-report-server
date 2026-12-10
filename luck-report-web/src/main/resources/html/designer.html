@@ -23,10 +23,8 @@
       window.__LUCK_REPORT_ASSET_VERSION__ = /*[[${assetVersion}]]*/ '0'
     </script>
     <!--
-      加载链（顺序是正确性约束，不可调换）：vendor / langchain 并行加载
-      （互不依赖）→ 二者就绪后执行 UMD → mount。
-      表格底座 Jspreadsheet CE 已打进 luck-report-ui.umd.js，不再单独加载 univer.js；
-      langchain.js 仍须在 UMD 前就位（AI 聊天 external）。
+      加载链：先 vendor，再 UMD → mount。
+      表格底座 Jspreadsheet CE 已打进 luck-report-ui.umd.js。
     -->
     <script th:inline="javascript">
       const servletPrefix = /*[[${servletPrefix}]]*/ 'report'
@@ -44,10 +42,7 @@
         })
       }
 
-      Promise.all([
-        loadScript(libBase + 'vendor.js' + v),
-        loadScript(libBase + 'langchain.js' + v)
-      ])
+      loadScript(libBase + 'vendor.js' + v)
         .then(() => loadScript(libBase + 'luck-report-ui.umd.js' + v))
         .then(() => {
           LuckReport.mount('#app', {
