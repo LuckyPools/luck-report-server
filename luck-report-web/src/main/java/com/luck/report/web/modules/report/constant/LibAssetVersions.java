@@ -16,7 +16,6 @@ public final class LibAssetVersions {
         "/html/lib/style.css",
         "/html/lib/luck-report-ui.umd.js",
         "/html/lib/vendor.js",
-        "/html/lib/langchain.js",
         "/html/lib/iconfont.woff2"
     };
 

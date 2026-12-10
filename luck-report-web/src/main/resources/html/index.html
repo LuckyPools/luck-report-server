@@ -5,8 +5,7 @@
   - 路径前缀 classpath:/html/ + 视图名 index + 后缀 .html ⇒ classpath:/html/index.html
   - @{...} 由 Thymeleaf 自动拼当前请求 contextPath，与 luck-report.servletPrefix 解耦
   - 加载顺序：vendor.js (UI 依赖全局) -> lib UMD -> mount()
-  - 不加载 langchain.js（设计器 AI 聊天专用；表格底座 Jspreadsheet 已打进 UMD；
-    菜单点击设计器 / 预览走 window.open 新标签整页加载对应壳页面）
+  - 表格底座 Jspreadsheet 已打进 UMD；菜单点击设计器 / 预览走 window.open 新标签整页加载对应壳页面
   - assetVersion：lib 强缓存 cache-bust
 -->
 <html lang="zh-CN">

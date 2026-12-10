@@ -118,23 +118,23 @@ The default development port is defined in `application-dev.yml` (typically `804
 
 ```text
 .
-├── luck-report-core/                 # Core engine: compute, expressions, export
-├── luck-report-web/                  # Web APIs, designer/preview assets, services
-├── luck-report-jdbc/                 # JDBC access layer
-├── luck-report-font/                 # Bundled fonts
-├── luck-report-plugins/              # Optional plugins
-│   ├── luck-report-infra/            # Infra (cache, servlet adapters, etc.)
-│   ├── luck-report-redis/            # Redis cache extension
+├── luck-report-core/                     # Core engine: compute, expressions, export
+├── luck-report-web/                      # Web APIs, designer/preview assets, services
+├── luck-report-jdbc/                     # JDBC access layer
+├── luck-report-font/                     # Bundled fonts
+├── luck-report-plugins/                  # Optional plugins
+│   ├── luck-report-infra/                # Infra (cache, servlet adapters, etc.)
+│   ├── luck-report-redis/                # Redis cache extension
 │   ├── luck-report-postgresql-vector/
 │   ├── luck-report-milvus-vector/
-│   └── luck-report-chroma-vector/    # Vector DB plugins (knowledge base; enable as needed)
-├── luck-report-starter/              # Spring Boot starters
+│   └── luck-report-chroma-vector/        # Vector DB plugins (knowledge base; enable as needed)
+├── luck-report-starter/                  # Spring Boot starters
 │   ├── luck-report-spring-boot2-starter/ # Spring Boot 2.x adapter
 │   └── luck-report-spring-boot3-starter/ # Spring Boot 3.x adapter
-├── luck-report-pub/                  # Standalone boot module (local entry point)
-├── sql/                              # Schema and vector init scripts
-│   ├── relation/                     # Business tables (mysql / pgsql / oracle / sqlserver)
-│   └── vector/                       # Vector store scripts
+├── luck-report-pub/                      # Standalone boot module (local entry point)
+├── sql/                                  # Schema and vector init scripts
+│   ├── relation/                         # Business tables (mysql / pgsql / oracle / sqlserver)
+│   └── vector/                           # Vector store scripts
 └── pom.xml
 ```
 
