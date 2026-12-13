@@ -310,13 +310,6 @@ public class TransformUReportUtils {
         newComponent.addAttribute("placeholder", "请输入" + (oldComponent.attributeValue("label") != null ? oldComponent.attributeValue("label") : ""));
         newComponent.addAttribute("style", "{\"width\":\"100%\"}");
         newComponent.addAttribute("clearable", "true");
-        newComponent.addAttribute("prepend", "");
-        newComponent.addAttribute("append", "");
-        newComponent.addAttribute("prefixIcon", "");
-        newComponent.addAttribute("suffixIcon", "");
-        newComponent.addAttribute("maxlength", "null");
-        newComponent.addAttribute("showWordLimit", "false");
-        newComponent.addAttribute("readonly", "false");
         newComponent.addAttribute("defaultValue", "null");
         newComponent.addAttribute("document", "https://www.antdv.com/components/input-cn");
 
@@ -340,7 +333,6 @@ public class TransformUReportUtils {
         newComponent.addAttribute("type", "date");
         newComponent.addAttribute("style", "{\"width\":\"100%\"}");
         newComponent.addAttribute("clearable", "true");
-        newComponent.addAttribute("readonly", "false");
         newComponent.addAttribute("format", "YYYY-MM-DD");
         newComponent.addAttribute("valueFormat", "format");
         newComponent.addAttribute("document", "https://www.antdv.com/components/date-picker-cn");
@@ -396,9 +388,7 @@ public class TransformUReportUtils {
         newComponent.addAttribute("tagIcon", "checkbox");
         newComponent.addAttribute("defaultValue", "[]");
         newComponent.addAttribute("style", "{}");
-        newComponent.addAttribute("optionType", "default");
         newComponent.addAttribute("border", "false");
-        newComponent.addAttribute("size", "small");
         newComponent.addAttribute("document", "https://www.antdv.com/components/checkbox-cn");
 
         for (Map.Entry<String, String> entry : commonAttributes.entrySet()) {
@@ -426,7 +416,6 @@ public class TransformUReportUtils {
         newComponent.addAttribute("placeholder", "请选择" + (oldComponent.attributeValue("label") != null ? oldComponent.attributeValue("label") : ""));
         newComponent.addAttribute("style", "{}");
         newComponent.addAttribute("clearable", "true");
-        newComponent.addAttribute("filterable", "false");
         newComponent.addAttribute("multiple", "false");
         newComponent.addAttribute("defaultValue", "null");
         newComponent.addAttribute("document", "https://www.antdv.com/components/select-cn");

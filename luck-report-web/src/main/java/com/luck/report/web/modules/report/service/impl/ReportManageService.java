@@ -10,6 +10,7 @@ import com.luck.report.web.modules.report.domain.dto.ReportUpdateDTO;
 import com.luck.report.web.modules.report.domain.enums.ReportImportType;
 import com.luck.report.web.modules.report.domain.vo.report.ReportExportTemplateVo;
 import com.luck.report.web.utils.ReportIdXmlUtils;
+import com.luck.report.web.utils.SearchFormImportUtils;
 import com.luck.report.web.utils.TransformLuckReportV1Utils;
 import com.luck.report.web.utils.TransformUReportUtils;
 import org.apache.commons.io.IOUtils;
@@ -227,15 +228,20 @@ public class ReportManageService implements ApplicationContextAware {
      * @return 转换后的 XML；V2 原样返回
      */
     private String transformImportContent(String content, ReportImportType importType) {
+        String transformed;
         switch (importType) {
             case V1:
-                return TransformLuckReportV1Utils.transformXmlContent(content);
+                transformed = TransformLuckReportV1Utils.transformXmlContent(content);
+                break;
             case UREPORT:
-                return TransformUReportUtils.transformXmlContent(content);
+                transformed = TransformUReportUtils.transformXmlContent(content);
+                break;
             case V2:
             default:
-                return content;
+                transformed = content;
+                break;
         }
+        return SearchFormImportUtils.normalizeXmlContent(transformed);
     }
 
     /**
