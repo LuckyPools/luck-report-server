@@ -9,12 +9,10 @@ public class ButtonParser implements FormParser<ButtonComponent> {
         ButtonComponent button = new ButtonComponent();
         button.setLabel(FormParserUtils.parseStringAttribute(element.attributeValue("label")));
         button.setType(FormParserUtils.parseStringAttribute(element.attributeValue("type")));
-        button.setSize(FormParserUtils.parseStringAttribute(element.attributeValue("size")));
-        button.setIcon(FormParserUtils.parseStringAttribute(element.attributeValue("icon")));
         button.setTag(FormParserUtils.parseStringAttribute(element.attributeValue("tag")));
-        
-        button.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        button.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag")));
+
+        button.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
+        button.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag"), true));
 
         button.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
         button.setLayout(FormParserUtils.parseStringAttribute(element.attributeValue("layout")));
@@ -24,7 +22,7 @@ public class ButtonParser implements FormParser<ButtonComponent> {
         button.setFormId(FormParserUtils.parseStringAttribute(element.attributeValue("formId")));
         button.setRenderKey(FormParserUtils.parseStringAttribute(element.attributeValue("renderKey")));
         button.setVModel(FormParserUtils.parseStringAttribute(element.attributeValue("vModel")));
-        
+
         return button;
     }
 

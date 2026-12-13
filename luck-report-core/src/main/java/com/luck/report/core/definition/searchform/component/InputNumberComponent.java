@@ -4,8 +4,6 @@ import com.luck.report.core.definition.searchform.RenderContext;
 
 public class InputNumberComponent extends BaseInputComponent {
     private static final long serialVersionUID = 1L;
-    private boolean stepStrictly;
-    private String controlsPosition;
     private boolean disabled;
     private String defaultValue;
     private Double min;
@@ -35,22 +33,6 @@ public class InputNumberComponent extends BaseInputComponent {
 
     public void setMax(Double max) {
         this.max = max;
-    }
-
-    public boolean getStepStrictly() {
-        return stepStrictly;
-    }
-
-    public void setStepStrictly(Boolean stepStrictly) {
-        this.stepStrictly = stepStrictly;
-    }
-
-    public String getControlsPosition() {
-        return controlsPosition;
-    }
-
-    public void setControlsPosition(String controlsPosition) {
-        this.controlsPosition = controlsPosition;
     }
 
     public boolean getDisabled() {

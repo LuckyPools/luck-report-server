@@ -4,11 +4,9 @@ import com.luck.report.core.definition.searchform.RenderContext;
 
 public class SwitchComponent extends BaseInputComponent {
     private static final long serialVersionUID = 1L;
-    private String activeColor;
-    private String inactiveColor;
     private boolean disabled;
-    private boolean activeValue;
-    private boolean inactiveValue;
+    private String activeValue;
+    private String inactiveValue;
     private String defaultValue;
 
     /**
@@ -21,22 +19,6 @@ public class SwitchComponent extends BaseInputComponent {
         return "";
     }
 
-    public String getActiveColor() {
-        return activeColor;
-    }
-
-    public void setActiveColor(String activeColor) {
-        this.activeColor = activeColor;
-    }
-
-    public String getInactiveColor() {
-        return inactiveColor;
-    }
-
-    public void setInactiveColor(String inactiveColor) {
-        this.inactiveColor = inactiveColor;
-    }
-
     public boolean isDisabled() {
         return disabled;
     }
@@ -45,19 +27,19 @@ public class SwitchComponent extends BaseInputComponent {
         this.disabled = disabled;
     }
 
-    public boolean isActiveValue() {
+    public String getActiveValue() {
         return activeValue;
     }
 
-    public void setActiveValue(boolean activeValue) {
+    public void setActiveValue(String activeValue) {
         this.activeValue = activeValue;
     }
 
-    public boolean isInactiveValue() {
+    public String getInactiveValue() {
         return inactiveValue;
     }
 
-    public void setInactiveValue(boolean inactiveValue) {
+    public void setInactiveValue(String inactiveValue) {
         this.inactiveValue = inactiveValue;
     }
 

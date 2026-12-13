@@ -9,10 +9,8 @@ public class TreeSelectParser implements FormParser<TreeSelectComponent> {
         TreeSelectComponent treeSelect = new TreeSelectComponent();
         FormParserUtils.parseBaseOptionAttributes(treeSelect, element);
 
-        Boolean treeDefaultExpandAll = FormParserUtils.parseBooleanAttribute(element.attributeValue("treeDefaultExpandAll"));
-        if (treeDefaultExpandAll != null) {
-            treeSelect.setTreeDefaultExpandAll(treeDefaultExpandAll);
-        }
+        treeSelect.setTreeDefaultExpandAll(
+                FormParserUtils.parseBooleanAttribute(element.attributeValue("treeDefaultExpandAll"), false));
 
         treeSelect.setOptions(FormParserUtils.parseOptions(element));
         return treeSelect;

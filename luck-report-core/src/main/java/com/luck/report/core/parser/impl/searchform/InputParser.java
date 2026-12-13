@@ -12,23 +12,16 @@ public class InputParser implements FormParser<InputComponent> {
         component.setTag(FormParserUtils.parseStringAttribute(element.attributeValue("tag")));
         component.setTagIcon(FormParserUtils.parseStringAttribute(element.attributeValue("tagIcon")));
 
-        component.setClearable(FormParserUtils.parseBooleanAttribute(element.attributeValue("clearable")));
-        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        component.setMaxlength(FormParserUtils.parseStringAttribute(element.attributeValue("maxlength")));
-        component.setShowWordLimit(FormParserUtils.parseBooleanAttribute(element.attributeValue("showWordLimit")));
-
-        component.setPrepend(FormParserUtils.parseStringAttribute(element.attributeValue("prepend")));
-        component.setAppend(FormParserUtils.parseStringAttribute(element.attributeValue("append")));
-        component.setPrefixIcon(FormParserUtils.parseStringAttribute(element.attributeValue("prefixIcon")));
-        component.setSuffixIcon(FormParserUtils.parseStringAttribute(element.attributeValue("suffixIcon")));
+        component.setClearable(FormParserUtils.parseBooleanAttribute(element.attributeValue("clearable"), true));
+        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
 
         component.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
         component.setLabelWidth(FormParserUtils.parseStringAttribute(element.attributeValue("labelWidth")));
         component.setStyle(FormParserUtils.parseStyle(element.attributeValue("style")));
 
-        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required")));
+        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required"), true));
         component.setRegList(FormParserUtils.parseStringList(element.attributeValue("regList")));
-        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag")));
+        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag"), true));
 
         component.setDocument(FormParserUtils.parseStringAttribute(element.attributeValue("document")));
         component.setFormId(FormParserUtils.parseStringAttribute(element.attributeValue("formId")));

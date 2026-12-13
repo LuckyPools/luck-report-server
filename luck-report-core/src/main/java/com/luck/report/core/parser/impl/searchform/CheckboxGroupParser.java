@@ -12,22 +12,20 @@ public class CheckboxGroupParser implements FormParser<CheckboxGroupComponent> {
     public CheckboxGroupComponent parse(Element element) {
         CheckboxGroupComponent component = new CheckboxGroupComponent();
         component.setLabel(FormParserUtils.parseStringAttribute(element.attributeValue("label")));
-        component.setOptionType(FormParserUtils.parseStringAttribute(element.attributeValue("optionType")));
-        component.setSize(FormParserUtils.parseStringAttribute(element.attributeValue("size")));
         component.setTag(FormParserUtils.parseStringAttribute(element.attributeValue("tag")));
         component.setTagIcon(FormParserUtils.parseStringAttribute(element.attributeValue("tagIcon")));
-        
-        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        component.setBorder(FormParserUtils.parseBooleanAttribute(element.attributeValue("border")));
+
+        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
+        component.setBorder(FormParserUtils.parseBooleanAttribute(element.attributeValue("border"), false));
 
         component.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
         component.setLabelWidth(FormParserUtils.parseStringAttribute(element.attributeValue("labelWidth")));
         component.setStyle(FormParserUtils.parseStyle(element.attributeValue("style")));
-        
-        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required")));
+
+        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required"), true));
         component.setRegList(FormParserUtils.parseStringList(element.attributeValue("regList")));
-        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag")));
-        
+        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag"), true));
+
         component.setDocument(FormParserUtils.parseStringAttribute(element.attributeValue("document")));
         component.setFormId(FormParserUtils.parseStringAttribute(element.attributeValue("formId")));
         component.setRenderKey(FormParserUtils.parseStringAttribute(element.attributeValue("renderKey")));
@@ -36,7 +34,7 @@ public class CheckboxGroupParser implements FormParser<CheckboxGroupComponent> {
         component.setLayout(FormParserUtils.parseStringAttribute(element.attributeValue("layout")));
         component.setOptionSource(FormParserUtils.parseStringAttribute(element.attributeValue("optionSource")));
         component.setDatasetOption(FormParserUtils.parseDatasetOption(element));
-        
+
         List<Option> options = new ArrayList<Option>();
         for (Object obj : element.elements()) {
             if (obj == null || !(obj instanceof Element)) {
@@ -52,7 +50,7 @@ public class CheckboxGroupParser implements FormParser<CheckboxGroupComponent> {
             option.setValue(FormParserUtils.parseStringAttribute(ele.attributeValue("value")));
         }
         component.setOptions(options);
-        
+
         return component;
     }
 
