@@ -37,8 +37,8 @@ public class SearchFormParser implements Parser<SearchForm> {
         form.setGutter(FormParserUtils.parseIntAttribute(element.attributeValue("gutter")));
         form.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
 
-        form.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        form.setFormBtns(FormParserUtils.parseBooleanAttribute(element.attributeValue("formBtns")));
+        form.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
+        form.setFormBtns(FormParserUtils.parseBooleanAttribute(element.attributeValue("formBtns"), true));
 
         List<Component> fields = FormParserUtils.parse(element);
         form.setFields(fields);

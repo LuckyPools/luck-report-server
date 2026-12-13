@@ -17,16 +17,16 @@ public class RadioGroupParser implements FormParser<RadioGroupComponent> {
         component.setTag(FormParserUtils.parseStringAttribute(element.attributeValue("tag")));
         component.setTagIcon(FormParserUtils.parseStringAttribute(element.attributeValue("tagIcon")));
         
-        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        component.setBorder(FormParserUtils.parseBooleanAttribute(element.attributeValue("border")));
+        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
+        component.setBorder(FormParserUtils.parseBooleanAttribute(element.attributeValue("border"), false));
 
         component.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
         component.setLabelWidth(FormParserUtils.parseStringAttribute(element.attributeValue("labelWidth")));
         component.setStyle(FormParserUtils.parseStyle(element.attributeValue("style")));
         
-        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required")));
+        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required"), true));
         component.setRegList(FormParserUtils.parseStringList(element.attributeValue("regList")));
-        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag")));
+        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag"), true));
         
         component.setDocument(FormParserUtils.parseStringAttribute(element.attributeValue("document")));
         component.setFormId(FormParserUtils.parseStringAttribute(element.attributeValue("formId")));

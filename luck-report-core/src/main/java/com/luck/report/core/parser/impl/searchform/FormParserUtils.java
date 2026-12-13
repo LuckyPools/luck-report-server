@@ -74,17 +74,16 @@ public class FormParserUtils implements ApplicationContextAware {
         component.setTag(parseStringAttribute(element.attributeValue("tag")));
         component.setTagIcon(parseStringAttribute(element.attributeValue("tagIcon")));
 
-        component.setDisabled(parseBooleanAttribute(element.attributeValue("disabled")));
-        component.setMultiple(parseBooleanAttribute(element.attributeValue("multiple")));
-        component.setClearable(parseBooleanAttribute(element.attributeValue("clearable")));
-        component.setFilterable(parseBooleanAttribute(element.attributeValue("filterable")));
+        component.setDisabled(parseBooleanAttribute(element.attributeValue("disabled"), false));
+        component.setMultiple(parseBooleanAttribute(element.attributeValue("multiple"), false));
+        component.setClearable(parseBooleanAttribute(element.attributeValue("clearable"), true));
 
         component.setSpan(parseIntAttribute(element.attributeValue("span")));
         component.setLabelWidth(parseStringAttribute(element.attributeValue("labelWidth")));
 
-        component.setRequired(parseBooleanAttribute(element.attributeValue("required")));
+        component.setRequired(parseBooleanAttribute(element.attributeValue("required"), true));
         component.setRegList(parseStringList(element.attributeValue("regList")));
-        component.setChangeTag(parseBooleanAttribute(element.attributeValue("changeTag")));
+        component.setChangeTag(parseBooleanAttribute(element.attributeValue("changeTag"), true));
 
         component.setDocument(parseStringAttribute(element.attributeValue("document")));
         component.setFormId(parseStringAttribute(element.attributeValue("formId")));
@@ -235,6 +234,14 @@ public class FormParserUtils implements ApplicationContextAware {
             return null;
         }
         return Boolean.parseBoolean(value);
+    }
+
+    /**
+     * 解析布尔属性；缺失/空/"null" 时返回 defaultValue，避免拆箱 NPE。
+     */
+    public static boolean parseBooleanAttribute(String value, boolean defaultValue) {
+        Boolean parsed = parseBooleanAttribute(value);
+        return parsed != null ? parsed : defaultValue;
     }
 
     public static Integer parseIntAttribute(String value) {

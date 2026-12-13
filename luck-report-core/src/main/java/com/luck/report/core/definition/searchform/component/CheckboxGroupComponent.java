@@ -4,16 +4,13 @@ import com.luck.report.core.definition.searchform.DatasetOption;
 import com.luck.report.core.definition.searchform.Option;
 import com.luck.report.core.definition.searchform.RenderContext;
 
-import java.io.Serializable;
 import java.util.List;
 
 public class CheckboxGroupComponent extends BaseInputComponent {
     private static final long serialVersionUID = 1L;
     private List<Option> options;
     private boolean disabled;
-    private String optionType;
     private boolean border;
-    private String size;
     private String defaultValue;
     /**
      * 选项来源：static=静态（默认），dataset=关联数据集
@@ -42,28 +39,12 @@ public class CheckboxGroupComponent extends BaseInputComponent {
         this.disabled = disabled;
     }
 
-    public String getOptionType() {
-        return optionType;
-    }
-
-    public void setOptionType(String optionType) {
-        this.optionType = optionType;
-    }
-
     public boolean isBorder() {
         return border;
     }
 
     public void setBorder(boolean border) {
         this.border = border;
-    }
-
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
     }
 
     public List<Option> getOptions() {

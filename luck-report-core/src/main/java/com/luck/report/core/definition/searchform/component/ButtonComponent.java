@@ -10,8 +10,6 @@ public class ButtonComponent implements Component, Serializable {
     private static final long serialVersionUID = 1L;
     private String label;
     private String type;
-    private String size;
-    private String icon;
     private boolean disabled;
     private String tag;
     private Integer span;
@@ -56,22 +54,6 @@ public class ButtonComponent implements Component, Serializable {
 
     public void setType(String type) {
         this.type = type;
-    }
-
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
-
-    public String getIcon() {
-        return icon;
-    }
-
-    public void setIcon(String icon) {
-        this.icon = icon;
     }
 
     public boolean isDisabled() {

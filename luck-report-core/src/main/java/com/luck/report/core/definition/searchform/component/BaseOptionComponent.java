@@ -16,7 +16,6 @@ public abstract class BaseOptionComponent extends BaseInputComponent {
 
     private boolean multiple;
     private boolean clearable;
-    private boolean filterable;
     private String placeholder;
     private boolean disabled;
     private List<Option> options;
@@ -54,14 +53,6 @@ public abstract class BaseOptionComponent extends BaseInputComponent {
 
     public void setClearable(boolean clearable) {
         this.clearable = clearable;
-    }
-
-    public boolean isFilterable() {
-        return filterable;
-    }
-
-    public void setFilterable(boolean filterable) {
-        this.filterable = filterable;
     }
 
     public String getPlaceholder() {

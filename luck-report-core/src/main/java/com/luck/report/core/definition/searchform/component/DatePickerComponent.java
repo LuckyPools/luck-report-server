@@ -2,8 +2,6 @@ package com.luck.report.core.definition.searchform.component;
 
 import com.luck.report.core.definition.searchform.RenderContext;
 
-import java.io.Serializable;
-
 public class DatePickerComponent extends BaseInputComponent {
     private static final long serialVersionUID = 1L;
     private String format;
@@ -11,7 +9,6 @@ public class DatePickerComponent extends BaseInputComponent {
     private String placeholder;
     private boolean clearable;
     private boolean disabled;
-    private boolean readonly;
     private String valueFormat;
     private String defaultValue;
 
@@ -64,14 +61,6 @@ public class DatePickerComponent extends BaseInputComponent {
 
     public void setDisabled(boolean disabled) {
         this.disabled = disabled;
-    }
-
-    public boolean isReadonly() {
-        return readonly;
-    }
-
-    public void setReadonly(boolean readonly) {
-        this.readonly = readonly;
     }
 
     public String getValueFormat() {

@@ -14,26 +14,25 @@ public class DatePickerParser implements FormParser<DatePickerComponent> {
         component.setValueFormat(FormParserUtils.parseStringAttribute(element.attributeValue("valueFormat")));
         component.setTag(FormParserUtils.parseStringAttribute(element.attributeValue("tag")));
         component.setTagIcon(FormParserUtils.parseStringAttribute(element.attributeValue("tagIcon")));
-        
-        component.setClearable(FormParserUtils.parseBooleanAttribute(element.attributeValue("clearable")));
-        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled")));
-        component.setReadonly(FormParserUtils.parseBooleanAttribute(element.attributeValue("readonly")));
+
+        component.setClearable(FormParserUtils.parseBooleanAttribute(element.attributeValue("clearable"), true));
+        component.setDisabled(FormParserUtils.parseBooleanAttribute(element.attributeValue("disabled"), false));
 
         component.setSpan(FormParserUtils.parseIntAttribute(element.attributeValue("span")));
         component.setLabelWidth(FormParserUtils.parseStringAttribute(element.attributeValue("labelWidth")));
         component.setStyle(FormParserUtils.parseStyle(element.attributeValue("style")));
-        
-        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required")));
+
+        component.setRequired(FormParserUtils.parseBooleanAttribute(element.attributeValue("required"), true));
         component.setRegList(FormParserUtils.parseStringList(element.attributeValue("regList")));
-        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag")));
-        
+        component.setChangeTag(FormParserUtils.parseBooleanAttribute(element.attributeValue("changeTag"), true));
+
         component.setDocument(FormParserUtils.parseStringAttribute(element.attributeValue("document")));
         component.setFormId(FormParserUtils.parseStringAttribute(element.attributeValue("formId")));
         component.setRenderKey(FormParserUtils.parseStringAttribute(element.attributeValue("renderKey")));
         component.setVModel(FormParserUtils.parseStringAttribute(element.attributeValue("vModel")));
         component.setDefaultValue(FormParserUtils.parseStringAttribute(element.attributeValue("defaultValue")));
         component.setLayout(FormParserUtils.parseStringAttribute(element.attributeValue("layout")));
-        
+
         return component;
     }
 

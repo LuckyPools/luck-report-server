@@ -7,12 +7,6 @@ public class InputComponent extends BaseInputComponent {
     private String placeholder;
     private boolean clearable;
     private boolean disabled;
-    private String maxlength;
-    private boolean showWordLimit;
-    private String prepend;
-    private String append;
-    private String prefixIcon;
-    private String suffixIcon;
     private String defaultValue;
 
     /**
@@ -47,54 +41,6 @@ public class InputComponent extends BaseInputComponent {
 
     public void setDisabled(boolean disabled) {
         this.disabled = disabled;
-    }
-
-    public String getMaxlength() {
-        return maxlength;
-    }
-
-    public void setMaxlength(String maxlength) {
-        this.maxlength = maxlength;
-    }
-
-    public boolean isShowWordLimit() {
-        return showWordLimit;
-    }
-
-    public void setShowWordLimit(boolean showWordLimit) {
-        this.showWordLimit = showWordLimit;
-    }
-
-    public String getPrepend() {
-        return prepend;
-    }
-
-    public void setPrepend(String prepend) {
-        this.prepend = prepend;
-    }
-
-    public String getAppend() {
-        return append;
-    }
-
-    public void setAppend(String append) {
-        this.append = append;
-    }
-
-    public String getPrefixIcon() {
-        return prefixIcon;
-    }
-
-    public void setPrefixIcon(String prefixIcon) {
-        this.prefixIcon = prefixIcon;
-    }
-
-    public String getSuffixIcon() {
-        return suffixIcon;
-    }
-
-    public void setSuffixIcon(String suffixIcon) {
-        this.suffixIcon = suffixIcon;
     }
 
     public String getDefaultValue() {
