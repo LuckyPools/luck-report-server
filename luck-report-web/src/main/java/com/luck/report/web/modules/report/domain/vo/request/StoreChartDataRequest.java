@@ -80,11 +80,11 @@ public class StoreChartDataRequest {
         this._height = _height;
     }
 
-    public String getFilePath() {
+    public String getReportPath() {
         return reportPath;
     }
 
-    public void setFilePath(String reportPath) {
+    public void setReportPath(String reportPath) {
         this.reportPath = reportPath;
     }
 
