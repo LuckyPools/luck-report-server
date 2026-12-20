@@ -29,7 +29,7 @@ public class SearchFormOptionsRequest {
         return reportPath;
     }
 
-    public void setFilePath(String reportPath) {
+    public void setReportPath(String reportPath) {
         this.reportPath = reportPath;
     }
 
