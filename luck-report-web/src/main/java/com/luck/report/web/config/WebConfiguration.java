@@ -43,7 +43,7 @@ public class WebConfiguration implements WebMvcConfigurer {
     private String servletPrefix;
 
     /**
-     * 注册前端静态资源处理器
+     * 注册前端 lib 与 UI 多语言静态资源
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -53,6 +53,11 @@ public class WebConfiguration implements WebMvcConfigurer {
                 .setCacheControl(CacheControl.maxAge(1, TimeUnit.DAYS).cachePublic())
                 .resourceChain(true)
                 .addResolver(new EncodedResourceResolver())
+                .addResolver(new PathResourceResolver());
+        registry.addResourceHandler("/" + prefix + "/i18n/**")
+                .addResourceLocations("classpath:/luck-report/i18n/")
+                .setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic())
+                .resourceChain(true)
                 .addResolver(new PathResourceResolver());
     }
 }

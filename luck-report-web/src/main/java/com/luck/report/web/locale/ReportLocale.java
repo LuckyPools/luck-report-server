@@ -1,10 +1,11 @@
 package com.luck.report.web.locale;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedHashSet;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 报表模块语言定义
@@ -17,11 +18,10 @@ public final class ReportLocale {
 
     private final String code;
 
-    private static final Map<String, ReportLocale> REGISTRY = new ConcurrentHashMap<>();
+    private static final Map<String, ReportLocale> REGISTRY = new LinkedHashMap<>();
 
     static {
         REGISTRY.put("zh", ZH);
-        REGISTRY.put("cn", ZH);
         REGISTRY.put("en", EN);
     }
 
@@ -34,20 +34,26 @@ public final class ReportLocale {
     }
 
     /**
-     * 注册自定义语言，已存在则返回原实例
+     * 注册语言，已存在则返回原实例
      */
-    public static ReportLocale register(String code) {
+    public static synchronized ReportLocale register(String code) {
         if (code == null || code.trim().isEmpty()) {
             throw new IllegalArgumentException("locale code cannot be null or empty");
         }
         String normalized = code.trim().toLowerCase(Locale.ROOT);
-        return REGISTRY.computeIfAbsent(normalized, ReportLocale::new);
+        ReportLocale existing = REGISTRY.get(normalized);
+        if (existing != null) {
+            return existing;
+        }
+        ReportLocale created = new ReportLocale(normalized);
+        REGISTRY.put(normalized, created);
+        return created;
     }
 
     /**
-     * 兼容 zh / zh_CN / zh-CN / ja-JP 等写法，无法识别返回 null
+     * 按语言码解析，无法识别返回 null
      */
-    public static ReportLocale of(String value) {
+    public static synchronized ReportLocale of(String value) {
         if (value == null) {
             return null;
         }
@@ -64,10 +70,10 @@ public final class ReportLocale {
     }
 
     /**
-     * 所有已注册语言（内置 + 自定义）
+     * 已注册语言列表（注册顺序）
      */
-    public static Collection<ReportLocale> values() {
-        return new LinkedHashSet<>(REGISTRY.values());
+    public static synchronized Collection<ReportLocale> values() {
+        return Collections.unmodifiableList(new ArrayList<>(REGISTRY.values()));
     }
 
     @Override

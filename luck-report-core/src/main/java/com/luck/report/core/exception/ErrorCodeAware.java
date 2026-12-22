@@ -6,7 +6,7 @@ package com.luck.report.core.exception;
 public interface ErrorCodeAware {
 
     /**
-     * 对应 messages_{lang}.properties 的 key
+     * 对应 i18n/{lang}/messages.properties 的 key
      */
     String getErrorCode();
 

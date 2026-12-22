@@ -3,13 +3,16 @@ package com.luck.report.web.modules.report.service.impl;
 import com.luck.report.core.Utils;
 import com.luck.report.infra.modules.vector.service.VectorStore;
 import com.luck.report.web.config.properties.AgentTraceProperties;
+import com.luck.report.web.locale.ReportLocale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -68,11 +71,17 @@ public class ResourceLoaderService {
     }
 
     /**
-     * 添加本地化信息。未配置或空串时默认 zh_CN。
+     * 写入默认语言与已注册语言列表（短码）
      */
     private void addLocaleInfo(Map<String, Object> result) {
-        String value = StringUtils.hasText(locale) ? locale.trim() : "zh_CN";
-        result.put("locale", value);
+        String raw = StringUtils.hasText(locale) ? locale.trim() : "zh_CN";
+        ReportLocale resolved = ReportLocale.of(raw);
+        result.put("locale", resolved != null ? resolved.getCode() : ReportLocale.DEFAULT.getCode());
+        List<String> locales = new ArrayList<String>();
+        for (ReportLocale item : ReportLocale.values()) {
+            locales.add(item.getCode());
+        }
+        result.put("locales", locales);
     }
 
     /**

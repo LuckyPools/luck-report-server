@@ -7,7 +7,7 @@ import com.luck.report.web.modules.agentrule.domain.dto.AgentRuleDTO;
 import com.luck.report.web.modules.agentrule.domain.dto.AgentRuleQueryDTO;
 import com.luck.report.web.modules.agentrule.domain.vo.AgentRulePromptVO;
 import com.luck.report.web.modules.agentrule.service.AgentRuleService;
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import javax.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;

@@ -12,7 +12,7 @@ import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.modelconfig.service.ModelConfigDataService;
 import javax.validation.Valid;
 
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Qualifier;

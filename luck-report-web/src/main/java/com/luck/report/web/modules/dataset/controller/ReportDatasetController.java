@@ -7,7 +7,7 @@ import com.luck.report.web.modules.dataset.domain.dto.ReportDatasetQueryDTO;
 import com.luck.report.web.modules.dataset.domain.dto.ReportDatasetSaveDTO;
 import com.luck.report.web.modules.dataset.domain.vo.ReportDatasetVO;
 import com.luck.report.web.modules.dataset.service.ReportDatasetService;
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;

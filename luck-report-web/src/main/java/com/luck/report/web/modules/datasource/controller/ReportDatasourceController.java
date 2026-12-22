@@ -19,7 +19,7 @@ import com.luck.report.core.Utils;
 import javax.validation.Valid;
 
 import com.luck.report.web.modules.datasource.domain.entity.ReportDatasource;
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;

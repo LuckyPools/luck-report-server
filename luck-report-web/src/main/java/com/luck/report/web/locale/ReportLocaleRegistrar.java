@@ -7,7 +7,7 @@ import java.util.Map;
  */
 public final class ReportLocaleRegistrar {
 
-    ReportLocaleRegistrar() {
+    public ReportLocaleRegistrar() {
     }
 
     /**

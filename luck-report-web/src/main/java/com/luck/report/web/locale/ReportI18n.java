@@ -20,11 +20,11 @@ public final class ReportI18n {
     private static final Logger logger = LoggerFactory.getLogger(ReportI18n.class);
 
     /**
-     * 资源路径前缀
+     * 语言资源根路径
      */
-    public static final String RESOURCE_BASE = "luck-report/i18n/messages_";
+    public static final String RESOURCE_DIR = "luck-report/i18n/";
 
-    private static final String RESOURCE_SUFFIX = ".properties";
+    private static final String MESSAGES_FILE = "/messages.properties";
 
     private static final Map<String, Map<String, String>> BUNDLES =
             new ConcurrentHashMap<String, Map<String, String>>();
@@ -161,7 +161,7 @@ public final class ReportI18n {
     }
 
     private static Map<String, String> loadBundle(String langCode) {
-        String path = RESOURCE_BASE + langCode + RESOURCE_SUFFIX;
+        String path = RESOURCE_DIR + langCode + MESSAGES_FILE;
         Map<String, String> messages = new LinkedHashMap<String, String>();
         InputStream in = openStream(path);
         if (in == null) {

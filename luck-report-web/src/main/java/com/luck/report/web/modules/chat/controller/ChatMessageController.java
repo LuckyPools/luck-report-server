@@ -6,7 +6,7 @@ import com.luck.report.web.modules.chat.domain.entity.ChatMessage;
 import com.luck.report.web.common.domain.vo.ResultVO;
 import com.luck.report.web.modules.chat.service.ChatMessageService;
 import com.luck.report.web.modules.chat.service.ChatSessionService;
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;

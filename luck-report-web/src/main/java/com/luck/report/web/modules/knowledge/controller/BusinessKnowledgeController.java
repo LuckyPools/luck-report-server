@@ -12,7 +12,7 @@ import com.luck.report.web.modules.knowledge.domain.dto.UpdateKnowledgeChunkDTO;
 import com.luck.report.web.modules.knowledge.domain.vo.BusinessKnowledgeVO;
 import com.luck.report.web.modules.knowledge.domain.vo.KnowledgeChunkVO;
 import com.luck.report.web.modules.knowledge.service.BusinessKnowledgeService;
-import com.luck.report.web.utils.ResultVOUtils;
+import com.luck.report.web.common.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;

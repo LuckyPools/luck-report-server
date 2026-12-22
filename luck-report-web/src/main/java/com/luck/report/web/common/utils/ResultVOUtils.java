@@ -1,4 +1,4 @@
-package com.luck.report.web.utils;
+package com.luck.report.web.common.utils;
 
 import com.luck.report.web.common.domain.enums.HttpCodeEnum;
 import com.luck.report.web.common.domain.vo.ResultVO;
@@ -7,7 +7,7 @@ import com.luck.report.web.locale.ReportI18n;
 /**
  * 多语言响应构造工具。
  */
-public  class ResultVOUtils {
+public class ResultVOUtils {
 
     private ResultVOUtils() {
     }
