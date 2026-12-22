@@ -1,30 +1,31 @@
 package com.luck.report.web.locale;
 
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 报表模块自有语言枚举。不复用 Spring 的 Locale 体系，避免与宿主应用的国际化配置干扰。
+ * 报表模块语言定义
  */
-public enum ReportLocale {
+public final class ReportLocale {
 
-    /**
-     * 简体中文
-     */
-    ZH("zh"),
-
-    /**
-     * 英文
-     */
-    EN("en");
-
-    /**
-     * 未获取到语言时的兜底值
-     */
+    public static final ReportLocale ZH = new ReportLocale("zh");
+    public static final ReportLocale EN = new ReportLocale("en");
     public static final ReportLocale DEFAULT = ZH;
 
     private final String code;
 
-    ReportLocale(String code) {
+    private static final Map<String, ReportLocale> REGISTRY = new ConcurrentHashMap<>();
+
+    static {
+        REGISTRY.put("zh", ZH);
+        REGISTRY.put("cn", ZH);
+        REGISTRY.put("en", EN);
+    }
+
+    private ReportLocale(String code) {
         this.code = code;
     }
 
@@ -33,7 +34,18 @@ public enum ReportLocale {
     }
 
     /**
-     * 兼容 zh / zh_CN / zh-CN / en_US 等写法；无法识别返回 null
+     * 注册自定义语言，已存在则返回原实例
+     */
+    public static ReportLocale register(String code) {
+        if (code == null || code.trim().isEmpty()) {
+            throw new IllegalArgumentException("locale code cannot be null or empty");
+        }
+        String normalized = code.trim().toLowerCase(Locale.ROOT);
+        return REGISTRY.computeIfAbsent(normalized, ReportLocale::new);
+    }
+
+    /**
+     * 兼容 zh / zh_CN / zh-CN / ja-JP 等写法，无法识别返回 null
      */
     public static ReportLocale of(String value) {
         if (value == null) {
@@ -43,12 +55,39 @@ public enum ReportLocale {
         if (raw.isEmpty()) {
             return null;
         }
-        if (raw.startsWith("zh") || raw.startsWith("cn")) {
-            return ZH;
+        ReportLocale exact = REGISTRY.get(raw);
+        if (exact != null) {
+            return exact;
         }
-        if (raw.startsWith("en")) {
-            return EN;
+        String prefix = raw.split("[_-]")[0];
+        return REGISTRY.get(prefix);
+    }
+
+    /**
+     * 所有已注册语言（内置 + 自定义）
+     */
+    public static Collection<ReportLocale> values() {
+        return new LinkedHashSet<>(REGISTRY.values());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
         }
-        return null;
+        if (!(o instanceof ReportLocale)) {
+            return false;
+        }
+        return code.equals(((ReportLocale) o).code);
+    }
+
+    @Override
+    public int hashCode() {
+        return code.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return code;
     }
 }

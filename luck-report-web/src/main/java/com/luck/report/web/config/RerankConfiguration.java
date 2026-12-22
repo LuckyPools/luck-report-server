@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 public class RerankConfiguration {
 
     /**
-     * 对外精排入口 bean.rerankService（默认同 HttpRerankService）。
+     * 对外精排入口
      */
     @Bean("bean.rerankService")
     @ConditionalOnMissingBean(name = "bean.rerankService")

@@ -1,7 +1,7 @@
 package com.luck.report.web.locale;
 
 /**
- * 语言上下文（线程隔离）。不使用 Spring 的 LocaleContextHolder，避免与宿主应用冲突。
+ * 语言上下文（线程隔离）
  */
 public final class ReportLocaleContext {
 
@@ -34,7 +34,7 @@ public final class ReportLocaleContext {
     }
 
     /**
-     * 包装 Runnable 以传播语言到线程池线程，须在仍持有请求上下文的提交线程上调用。
+     * 包装 Runnable 以传播语言到子线程
      */
     public static Runnable wrap(Runnable task) {
         return wrap(get(), task);

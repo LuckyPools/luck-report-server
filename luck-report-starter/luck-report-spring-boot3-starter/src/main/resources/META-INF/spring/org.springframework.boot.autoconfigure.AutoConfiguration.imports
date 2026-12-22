@@ -1,5 +1,6 @@
 com.luck.report.servlet.jakarta.JakartaReportAutoConfiguration
 com.luck.report.web.config.DataSourceConfiguration
 com.luck.report.web.config.TransactionConfiguration
+com.luck.report.web.config.ReportLocaleAutoConfiguration
 com.luck.report.servlet.jakarta.JakartaServletConfiguration
 com.luck.report.servlet.jakarta.JakartaThymeleafConfig

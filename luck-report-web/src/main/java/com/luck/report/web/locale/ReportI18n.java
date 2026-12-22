@@ -20,7 +20,7 @@ public final class ReportI18n {
     private static final Logger logger = LoggerFactory.getLogger(ReportI18n.class);
 
     /**
-     * 带 luck-report/ 私有前缀，避免与宿主项目资源重名
+     * 资源路径前缀
      */
     public static final String RESOURCE_BASE = "luck-report/i18n/messages_";
 
@@ -44,7 +44,7 @@ public final class ReportI18n {
     }
 
     /**
-     * 按指定语言翻译，未命中返回 code 本身而非空串，避免漏配文案时报错
+     * 按指定语言翻译，未命中返回 code 本身
      */
     public static String getMessage(ReportLocale locale, String code, Object... args) {
         if (code == null || code.isEmpty()) {
@@ -95,7 +95,7 @@ public final class ReportI18n {
     }
 
     /**
-     * 注册或覆盖文案，供第三方项目扩展
+     * 注册或覆盖文案
      */
     public static void register(ReportLocale locale, Map<String, String> messages) {
         if (locale == null || messages == null || messages.isEmpty()) {
@@ -110,22 +110,31 @@ public final class ReportI18n {
     }
 
     /**
-     * 重新加载资源文件，保留 {@link #register} 注入的文案
+     * 注册新语言并立即加载对应的 properties 文件
      */
-    public static void reload() {
-        for (ReportLocale locale : ReportLocale.values()) {
-            Map<String, String> loaded = loadBundle(locale.getCode());
-            Map<String, String> bundle = BUNDLES.get(locale.getCode());
-            if (bundle == null) {
-                bundle = new ConcurrentHashMap<String, String>();
-                BUNDLES.put(locale.getCode(), bundle);
-            }
-            bundle.putAll(loaded);
-        }
+    public static ReportLocale registerLocale(String code) {
+        ReportLocale locale = ReportLocale.register(code);
+        loadLocaleBundle(locale);
+        return locale;
     }
 
     /**
-     * 只读文案快照，便于排查
+     * 重新加载资源文件
+     */
+    public static void reload() {
+        for (ReportLocale locale : ReportLocale.values()) {
+            loadLocaleBundle(locale);
+        }
+    }
+
+    private static void loadLocaleBundle(ReportLocale locale) {
+        Map<String, String> loaded = loadBundle(locale.getCode());
+        Map<String, String> bundle = BUNDLES.computeIfAbsent(locale.getCode(), k -> new ConcurrentHashMap<>());
+        bundle.putAll(loaded);
+    }
+
+    /**
+     * 只读文案快照
      */
     public static Map<String, String> snapshot(ReportLocale locale) {
         Map<String, String> bundle = BUNDLES.get(locale.getCode());
@@ -183,7 +192,7 @@ public final class ReportI18n {
     }
 
     /**
-     * 优先用 TCCL，适配宿主容器的类加载体系
+     * 优先使用 TCCL
      */
     private static InputStream openStream(String path) {
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
