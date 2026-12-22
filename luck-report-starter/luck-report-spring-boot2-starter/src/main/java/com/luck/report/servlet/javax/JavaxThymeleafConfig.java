@@ -23,7 +23,7 @@ public class JavaxThymeleafConfig {
     @Bean(name = "bean.luckReportTemplateResolver")
     public SpringResourceTemplateResolver templateResolver() {
         SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
-        resolver.setPrefix("classpath:/html/");
+        resolver.setPrefix("classpath:/luck-report/html/");
         resolver.setSuffix(".html");
         resolver.setTemplateMode(TemplateMode.HTML);
         resolver.setCharacterEncoding("UTF-8");

@@ -49,7 +49,7 @@ public class WebConfiguration implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String prefix = servletPrefix == null || servletPrefix.isEmpty() ? "" : servletPrefix;
         registry.addResourceHandler("/" + prefix + "/lib/**")
-                .addResourceLocations("classpath:/html/lib/")
+                .addResourceLocations("classpath:/luck-report/html/lib/")
                 .setCacheControl(CacheControl.maxAge(1, TimeUnit.DAYS).cachePublic())
                 .resourceChain(true)
                 .addResolver(new EncodedResourceResolver())

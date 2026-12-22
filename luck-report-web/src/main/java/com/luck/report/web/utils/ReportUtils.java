@@ -4,7 +4,7 @@ public class ReportUtils {
     /**
      * 新建报表的空白模板
      */
-    private static final String DEFAULT_REPORT_TEMPLATE = "template/template.ureport.xml";
+    private static final String DEFAULT_REPORT_TEMPLATE = "luck-report/template/template.ureport.xml";
 
     private static final String ClASS_REPORT_TEMPLATE = "classpath:" + DEFAULT_REPORT_TEMPLATE;
 

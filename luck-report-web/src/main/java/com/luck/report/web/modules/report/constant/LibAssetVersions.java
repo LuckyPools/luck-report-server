@@ -13,10 +13,10 @@ public final class LibAssetVersions {
      * 参与指纹的关键产物（任一变更都会换 ?v=）
      */
     private static final String[] FINGERPRINT_FILES = {
-        "/html/lib/style.css",
-        "/html/lib/luck-report-ui.umd.js",
-        "/html/lib/vendor.js",
-        "/html/lib/iconfont.woff2"
+        "/luck-report/html/lib/style.css",
+        "/luck-report/html/lib/luck-report-ui.umd.js",
+        "/luck-report/html/lib/vendor.js",
+        "/luck-report/html/lib/iconfont.woff2"
     };
 
     private LibAssetVersions() {}
