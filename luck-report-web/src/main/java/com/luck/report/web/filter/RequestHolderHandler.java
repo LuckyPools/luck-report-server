@@ -3,8 +3,8 @@ package com.luck.report.web.filter;
 import com.luck.report.infra.modules.servlet.provider.ApiRequest;
 import com.luck.report.infra.modules.servlet.utils.HttpUtils;
 import com.luck.report.infra.modules.servlet.context.RequestHolder;
-import com.luck.report.web.i18n.ReportLocaleContext;
-import com.luck.report.web.i18n.ReportLocaleResolver;
+import com.luck.report.web.locale.ReportLocaleContext;
+import com.luck.report.web.locale.ReportLocaleResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

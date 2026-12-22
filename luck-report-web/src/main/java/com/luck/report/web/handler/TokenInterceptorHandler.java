@@ -1,7 +1,7 @@
 package com.luck.report.web.handler;
 
 import com.luck.report.infra.modules.servlet.provider.ApiRequest;
-import com.luck.report.web.annotation.Anonymous;
+import com.luck.report.web.security.annotation.Anonymous;
 import com.luck.report.web.exception.TokenException;
 import com.luck.report.web.modules.report.constant.ReportUrls;
 import com.luck.report.web.modules.role.mapper.ReportRoleMapper;

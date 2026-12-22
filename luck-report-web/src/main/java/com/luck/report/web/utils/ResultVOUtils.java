@@ -2,7 +2,7 @@ package com.luck.report.web.utils;
 
 import com.luck.report.web.common.domain.enums.HttpCodeEnum;
 import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 多语言响应构造工具。

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.luck.report.core.exception.ReportBizException;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 报表转化工具 将 luck-report v1 版本的报表转化为 v2 版本

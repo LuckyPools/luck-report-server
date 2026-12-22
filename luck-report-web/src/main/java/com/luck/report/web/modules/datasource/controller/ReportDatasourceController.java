@@ -2,7 +2,7 @@ package com.luck.report.web.modules.datasource.controller;
 
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.datasource.domain.dto.CreateLogicalRelationDTO;
 import com.luck.report.web.modules.datasource.domain.dto.ReportDatasourceQueryDTO;
 import com.luck.report.web.modules.datasource.domain.dto.ReportDatasourceTypeDTO;
@@ -19,7 +19,6 @@ import com.luck.report.core.Utils;
 import javax.validation.Valid;
 
 import com.luck.report.web.modules.datasource.domain.entity.ReportDatasource;
-import com.luck.report.web.utils.DownloadUtils;
 import com.luck.report.web.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

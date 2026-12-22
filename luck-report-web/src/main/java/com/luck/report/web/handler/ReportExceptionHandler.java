@@ -2,9 +2,9 @@ package com.luck.report.web.handler;
 
 import com.luck.report.core.exception.ErrorCodeAware;
 import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
-import com.luck.report.web.i18n.ReportLocale;
-import com.luck.report.web.i18n.ReportLocaleContext;
+import com.luck.report.web.locale.ReportI18n;
+import com.luck.report.web.locale.ReportLocale;
+import com.luck.report.web.locale.ReportLocaleContext;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

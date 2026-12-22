@@ -1,13 +1,13 @@
 package com.luck.report.web.modules.chat.service.impl;
 
 import com.luck.report.web.filter.TraceIdHandler;
-import com.luck.report.web.i18n.ReportLocale;
-import com.luck.report.web.i18n.ReportLocaleContext;
+import com.luck.report.web.locale.ReportLocale;
+import com.luck.report.web.locale.ReportLocaleContext;
 import com.luck.report.web.modules.chat.domain.vo.*;
 import com.luck.report.web.modules.chat.service.ChatService;
 import com.luck.report.web.modules.chat.utils.ChatUtils;
-import com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig;
-import com.luck.report.web.modules.modelConfig.service.ModelConfigDataService;
+import com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig;
+import com.luck.report.web.modules.modelconfig.service.ModelConfigDataService;
 import com.luck.report.web.common.domain.vo.ResultVO;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;

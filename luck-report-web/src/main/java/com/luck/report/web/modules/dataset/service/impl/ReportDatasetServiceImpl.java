@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.luck.report.core.utils.SqlSecurityUtils;
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.core.exception.ReportBizException;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.dataset.domain.dto.ReportDatasetQueryDTO;
 import com.luck.report.web.modules.dataset.domain.dto.ReportDatasetSaveDTO;
 import com.luck.report.web.modules.dataset.domain.entity.ReportDataset;

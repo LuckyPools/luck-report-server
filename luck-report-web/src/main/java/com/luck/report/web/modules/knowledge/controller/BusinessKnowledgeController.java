@@ -2,7 +2,7 @@ package com.luck.report.web.modules.knowledge.controller;
 
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.knowledge.domain.dto.BusinessKnowledgeQueryDTO;
 import com.luck.report.web.modules.knowledge.domain.dto.CreateBusinessKnowledgeDTO;
 import javax.validation.Valid;

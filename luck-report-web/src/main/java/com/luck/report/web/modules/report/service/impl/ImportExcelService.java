@@ -6,7 +6,7 @@ import com.luck.report.core.excel.ExcelParseConfig;
 import com.luck.report.core.exception.ReportException;
 import com.luck.report.core.utils.ExcelToJsonUtil;
 import com.luck.report.web.cache.ReportScopedCache;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.report.handler.ExcelParser;
 import com.luck.report.web.modules.report.handler.HSSFExcelParser;
 import com.luck.report.web.modules.report.handler.XSSFExcelParser;

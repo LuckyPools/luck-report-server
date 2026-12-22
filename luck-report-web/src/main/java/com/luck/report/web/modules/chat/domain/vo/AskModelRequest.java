@@ -1,6 +1,6 @@
 package com.luck.report.web.modules.chat.domain.vo;
 
-import com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig;
+import com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig;
 
 import java.util.List;
 import java.util.Map;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.luck.report.web.modules.modelConfig.mapper.ModelConfigMapper">
+<mapper namespace="com.luck.report.web.modules.modelconfig.mapper.ModelConfigMapper">
 
     <sql id="BaseColumns">
         id, provider, base_url, api_key, model_name, config_name, sort, temperature, is_enabled AS enabled, context_window_tokens,
@@ -43,14 +43,14 @@
         </if>
     </sql>
 
-    <select id="selectList" resultType="com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig">
+    <select id="selectList" resultType="com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig">
         SELECT <include refid="BaseColumns"/>
         FROM luck_model_config
         <include refid="listWhere"/>
         ORDER BY sort ASC, create_time DESC
     </select>
 
-    <select id="selectModelConfigById" resultType="com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig">
+    <select id="selectModelConfigById" resultType="com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig">
         SELECT <include refid="BaseColumns"/>
         FROM luck_model_config WHERE id = #{id} AND del_flag = 0
     </select>
@@ -93,7 +93,7 @@
         UPDATE luck_model_config SET del_flag = 1 WHERE id = #{id}
     </update>
 
-    <select id="selectPage" resultType="com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig">
+    <select id="selectPage" resultType="com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig">
         SELECT <include refid="BaseColumns"/>
         FROM luck_model_config
         <include refid="pageWhere"/>

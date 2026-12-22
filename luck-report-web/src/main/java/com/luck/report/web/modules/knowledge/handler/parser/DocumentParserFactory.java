@@ -2,7 +2,7 @@ package com.luck.report.web.modules.knowledge.handler.parser;
 
 import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.web.config.properties.KnowledgeDocumentParseProperties;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;

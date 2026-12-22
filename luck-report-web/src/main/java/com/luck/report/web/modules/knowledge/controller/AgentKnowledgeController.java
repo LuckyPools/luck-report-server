@@ -2,7 +2,7 @@ package com.luck.report.web.modules.knowledge.controller;
 
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.knowledge.domain.dto.AgentKnowledgeQueryDTO;
 import com.luck.report.web.modules.knowledge.domain.dto.CreateAgentKnowledgeDTO;
 import javax.validation.Valid;
@@ -12,7 +12,6 @@ import com.luck.report.web.modules.knowledge.domain.dto.UpdateKnowledgeChunkDTO;
 import com.luck.report.web.modules.knowledge.domain.vo.AgentKnowledgeVO;
 import com.luck.report.web.modules.knowledge.domain.vo.KnowledgeChunkVO;
 import com.luck.report.web.modules.knowledge.service.AgentKnowledgeService;
-import com.luck.report.web.utils.DownloadUtils;
 import com.luck.report.web.utils.ResultVOUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

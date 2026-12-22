@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.luck.report.core.exception.ReportBizException;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 报表转化工具 将 UReport2 的报表转化为适配当前设计器的版本（v2，基于 ant-design-vue）

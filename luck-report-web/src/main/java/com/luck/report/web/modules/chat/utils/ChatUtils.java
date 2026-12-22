@@ -3,7 +3,7 @@ package com.luck.report.web.modules.chat.utils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.luck.report.web.modules.chat.domain.vo.AskModelRequest;
 import com.luck.report.web.modules.chat.domain.vo.AskModelResponse;
-import com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig;
+import com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig;
 import okhttp3.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.core.security.SensitiveConfigCipher;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 大模型接口调用工具类

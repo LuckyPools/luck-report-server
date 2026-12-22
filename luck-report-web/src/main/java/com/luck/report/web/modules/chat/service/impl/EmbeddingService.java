@@ -2,11 +2,11 @@ package com.luck.report.web.modules.chat.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.luck.report.web.modules.modelConfig.domain.dto.ModelConfigDTO;
-import com.luck.report.web.modules.modelConfig.domain.entity.ModelConfig;
-import com.luck.report.web.modules.modelConfig.domain.enums.ModelType;
-import com.luck.report.web.modules.modelConfig.converter.ModelConfigConverter;
-import com.luck.report.web.modules.modelConfig.service.ModelConfigDataService;
+import com.luck.report.web.modules.modelconfig.domain.dto.ModelConfigDTO;
+import com.luck.report.web.modules.modelconfig.domain.entity.ModelConfig;
+import com.luck.report.web.modules.modelconfig.domain.enums.ModelType;
+import com.luck.report.web.modules.modelconfig.converter.ModelConfigConverter;
+import com.luck.report.web.modules.modelconfig.service.ModelConfigDataService;
 import okhttp3.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +20,7 @@ import java.util.*;
 
 import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.core.security.SensitiveConfigCipher;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * Embedding 服务

@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.luck.report.core.exception.ReportBizException;
-import com.luck.report.web.i18n.ReportI18n;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 导入时规范化查询表单：剥离废弃属性并补齐缺失默认值

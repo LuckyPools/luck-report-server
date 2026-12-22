@@ -1,12 +1,8 @@
 package com.luck.report.web.modules.dataset.domain.entity;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.luck.report.web.common.domain.entity.DataEntity;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.format.annotation.DateTimeFormat;
-
-import java.time.LocalDateTime;
 
 /**
  * 公共数据集实体

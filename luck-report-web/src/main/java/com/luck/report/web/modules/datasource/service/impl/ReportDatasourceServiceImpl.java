@@ -16,7 +16,6 @@ import com.luck.report.web.modules.datasource.domain.entity.ReportDatasource;
 import com.luck.report.web.modules.datasource.domain.enums.DatasourceTestStatusEnum;
 import com.luck.report.web.modules.datasource.domain.entity.LogicalRelation;
 import com.luck.report.web.modules.datasource.domain.vo.ReportDatasourceVO;
-import com.luck.report.web.modules.datasource.service.impl.BuildinDatasourceLoader;
 import com.luck.report.web.modules.datasource.handler.DatasourceTypeHandler;
 import com.luck.report.web.modules.datasource.handler.DatasourceTypeHandlerRegistry;
 import com.luck.report.web.modules.datasource.mapper.ReportDatasourceMapper;
