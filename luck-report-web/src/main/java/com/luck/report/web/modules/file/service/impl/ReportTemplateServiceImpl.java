@@ -45,14 +45,6 @@ public class ReportTemplateServiceImpl implements ReportTemplateService {
     }
 
     @Override
-    public ReportTemplate getByIdIgnoreDelFlag(String id) {
-        if (id == null) {
-            return null;
-        }
-        return reportTemplateMapper.selectByIdIgnoreDelFlag(id);
-    }
-
-    @Override
     @Transactional(rollbackFor = Exception.class)
     public ReportTemplate save(ReportTemplate reportTemplate) {
         if (reportTemplate == null) {
@@ -110,6 +102,17 @@ public class ReportTemplateServiceImpl implements ReportTemplateService {
         }
         int rows = reportTemplateMapper.deleteById(id);
         log.info("逻辑删除报表文件: id={}, rows={}", id, rows);
+        return rows > 0;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean hardDeleteById(String id) {
+        if (id == null) {
+            return false;
+        }
+        int rows = reportTemplateMapper.hardDeleteById(id);
+        log.info("物理删除报表文件: id={}, rows={}", id, rows);
         return rows > 0;
     }
 

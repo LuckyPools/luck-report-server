@@ -22,14 +22,6 @@ public interface ReportTemplateService {
     ReportTemplate getById(String id);
 
     /**
-     * 根据ID查询报表文件（忽略 del_flag，含已逻辑删除）
-     *
-     * @param id 报表文件ID
-     * @return 报表文件实体，不存在则 null
-     */
-    ReportTemplate getByIdIgnoreDelFlag(String id);
-
-    /**
      * 新增报表文件
      *
      * @param reportFile 报表文件实体
@@ -60,6 +52,14 @@ public interface ReportTemplateService {
      * @return 是否删除成功
      */
     boolean removeById(String id);
+
+    /**
+     * 根据ID物理删除报表文件（彻底移除已逻辑删除记录，释放其占用的主键）
+     *
+     * @param id 报表文件ID
+     * @return 是否删除成功
+     */
+    boolean hardDeleteById(String id);
 
     /**
      * 加载报表内容输入流
