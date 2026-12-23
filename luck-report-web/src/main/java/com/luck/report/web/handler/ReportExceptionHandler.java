@@ -8,6 +8,8 @@ import com.luck.report.web.locale.ReportLocaleContext;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -21,7 +23,8 @@ import java.util.Random;
  *
  * @author luck
  */
-@ControllerAdvice(basePackages = "com.luck.report")
+@Order(Ordered.HIGHEST_PRECEDENCE)
+@ControllerAdvice(basePackages = "com.luck.report.web")
 public class ReportExceptionHandler {
 
     /**
