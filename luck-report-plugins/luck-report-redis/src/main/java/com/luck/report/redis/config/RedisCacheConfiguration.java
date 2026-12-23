@@ -30,7 +30,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @ConditionalOnClass(name = "org.springframework.data.redis.core.RedisTemplate")
 @AutoConfigureAfter(name = {
         "org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration",    // Boot 2/3
-        "org.springframework.boot.data.redis.autoconfigure.RedisAutoConfiguration"     // Boot 4
+        "org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration" // Boot 4
 })
 public class RedisCacheConfiguration {
 
