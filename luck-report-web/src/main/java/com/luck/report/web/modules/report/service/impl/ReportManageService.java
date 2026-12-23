@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.luck.report.core.exception.ReportBizException;
+import com.luck.report.web.locale.ReportI18n;
 
 /**
  * 报表管理服务，负责报表的查询与删除等管理类业务。
@@ -55,35 +56,30 @@ public class ReportManageService implements ApplicationContextAware {
      * @return 分页结果
      */
     public PageResultVO<ReportFile> queryReports(ReportQueryDTO queryDTO) {
-        try {
-            String provider = queryDTO.getProvider();
-            String reportName = queryDTO.getReportName();
-            String directory = queryDTO.getDirectory();
-            int pageNum = queryDTO.getPageNum() == null ? 1 : queryDTO.getPageNum();
-            int pageSize = queryDTO.getPageSize() == null ? 10 : queryDTO.getPageSize();
+        String provider = queryDTO.getProvider();
+        String reportName = queryDTO.getReportName();
+        String directory = queryDTO.getDirectory();
+        int pageNum = queryDTO.getPageNum() == null ? 1 : queryDTO.getPageNum();
+        int pageSize = queryDTO.getPageSize() == null ? 10 : queryDTO.getPageSize();
 
-            ReportProvider targetProvider = findProviderByPrefix(provider);
-            if (targetProvider == null) {
-                return PageResultVO.error("Report provider not found");
-            }
-
-            Map<String, Object> params = new HashMap<>(4);
-            if (directory != null && !directory.isEmpty()) {
-                params.put("path", directory);
-            }
-            if (reportName != null && !reportName.isEmpty()) {
-                params.put("name", reportName);
-            }
-            params.put("includeDirectory", Boolean.FALSE);
-
-            ReportFilePage result = targetProvider.pageReportFiles(pageNum, pageSize, params);
-            List<ReportFile> records = result == null ? Collections.emptyList() : result.getRecords();
-            long total = result == null ? 0L : result.getTotal();
-            return PageResultVO.success(records, total, pageNum, pageSize);
-        } catch (Exception e) {
-            logger.error("查询报表列表异常", e);
-            return PageResultVO.error("Failed to query report list: " + e.getMessage());
+        ReportProvider targetProvider = findProviderByPrefix(provider);
+        if (targetProvider == null) {
+            return PageResultVO.error(ReportI18n.getMessage("error.report.providerNotFound", provider));
         }
+
+        Map<String, Object> params = new HashMap<>(4);
+        if (directory != null && !directory.isEmpty()) {
+            params.put("path", directory);
+        }
+        if (reportName != null && !reportName.isEmpty()) {
+            params.put("name", reportName);
+        }
+        params.put("includeDirectory", Boolean.FALSE);
+
+        ReportFilePage result = targetProvider.pageReportFiles(pageNum, pageSize, params);
+        List<ReportFile> records = result == null ? Collections.emptyList() : result.getRecords();
+        long total = result == null ? 0L : result.getTotal();
+        return PageResultVO.success(records, total, pageNum, pageSize);
     }
 
     /**

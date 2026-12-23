@@ -1,5 +1,6 @@
 package com.luck.report.web.modules.role.controller;
 
+import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.infra.modules.servlet.provider.ApiRequest;
 import com.luck.report.infra.modules.servlet.utils.HttpUtils;
 import com.luck.report.web.config.properties.TokenProperties;
@@ -7,6 +8,7 @@ import com.luck.report.web.modules.role.domain.dto.ReportRoleBindingDTO;
 import com.luck.report.web.modules.role.domain.vo.ReportRoleBindingsVo;
 import com.luck.report.web.modules.role.service.ReportRoleService;
 import com.luck.report.web.common.domain.vo.ResultVO;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.core.provider.report.ReportFile;
 import com.luck.report.web.modules.role.domain.dto.RoleInfo;
 import com.luck.report.web.security.service.TokenService;
@@ -59,7 +61,7 @@ public class ReportRoleController {
     /**
      * 某角色在某 provider 下的已绑 file_path（穿梭框右侧初始化，**全量返回，不分页**）
      */
-    @GetMapping("/bindings/detail/{roleCode}")
+    @GetMapping("/bindings/get/{roleCode}")
     public ResultVO<ReportRoleBindingsVo> getBindings(
             @PathVariable String roleCode,
             @RequestParam String provider) {
@@ -73,10 +75,14 @@ public class ReportRoleController {
      */
     @PostMapping("/bindings/save")
     public ResultVO<Void> saveBindings(@Valid @RequestBody ReportRoleBindingDTO req) {
-        roleDataService.saveRoleBindings(req.getRoleCode(), req.getRoleName(),
-                req.getProvider(), req.getReportPaths(),
-                req.isHasAll(), req.getOperator());
-        return ResultVO.success();
+        try {
+            roleDataService.saveRoleBindings(req.getRoleCode(), req.getRoleName(),
+                    req.getProvider(), req.getReportPaths(),
+                    req.isHasAll(), req.getOperator());
+            return ResultVO.success();
+        } catch (ReportBizException e) {
+            return ResultVO.error(ReportI18n.messageOf(e));
+        }
     }
 
     /**
@@ -84,8 +90,12 @@ public class ReportRoleController {
      */
     @DeleteMapping("/bindings/delete/{roleCode}")
     public ResultVO<Void> delete(@PathVariable String roleCode) {
-        roleDataService.removeByRoleCode(roleCode);
-        return ResultVO.success();
+        try {
+            roleDataService.removeByRoleCode(roleCode);
+            return ResultVO.success();
+        } catch (ReportBizException e) {
+            return ResultVO.error(ReportI18n.messageOf(e));
+        }
     }
 
     /**

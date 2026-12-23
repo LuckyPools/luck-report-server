@@ -1,5 +1,6 @@
 package com.luck.report.web.modules.datasource.controller;
 
+import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
 import com.luck.report.web.locale.ReportI18n;
@@ -90,12 +91,7 @@ public class ReportDatasourceController {
      */
     @PostMapping("/page")
     public PageResultVO<ReportDatasourceVO> listPage(@Valid @RequestBody ReportDatasourceQueryDTO queryDTO) {
-        try {
-            return reportDatasourceService.listPage(queryDTO);
-        } catch (Exception e) {
-            log.error("分页查询数据源列表失败", e);
-            return PageResultVO.error(ReportI18n.getMessage("error.datasource.pageFailed", ReportI18n.messageOf(e)));
-        }
+        return reportDatasourceService.listPage(queryDTO);
     }
 
     /**
@@ -104,12 +100,9 @@ public class ReportDatasourceController {
      * @param id 数据源ID
      * @return 数据源VO
      */
-    @GetMapping("/detail/{id}")
+    @GetMapping("/get/{id}")
     public ResultVO<ReportDatasourceVO> getDetail(@PathVariable String id) {
         ReportDatasourceVO vo = reportDatasourceService.getById(id);
-        if (vo == null) {
-            return ResultVOUtils.error("error.datasource.notExist");
-        }
         return ResultVOUtils.success("success.datasource.detailLoaded", vo);
     }
 
@@ -125,7 +118,7 @@ public class ReportDatasourceController {
             ReportDatasource entity = toEntity(vo);
             ReportDatasourceVO created = reportDatasourceService.create(entity);
             return ResultVOUtils.success("success.datasource.created", created);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("创建数据源失败", e);
             return ResultVOUtils.error("error.datasource.createFailed", ReportI18n.messageOf(e));
         }
@@ -144,7 +137,7 @@ public class ReportDatasourceController {
             ReportDatasource entity = toEntity(vo);
             ReportDatasourceVO updated = reportDatasourceService.update(id, entity);
             return ResultVOUtils.success("success.datasource.updated", updated);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("更新数据源失败", e);
             return ResultVOUtils.error("error.datasource.updateFailed", ReportI18n.messageOf(e));
         }
@@ -161,7 +154,7 @@ public class ReportDatasourceController {
         try {
             reportDatasourceService.removeById(id);
             return ResultVOUtils.success("success.datasource.deleted", ReportI18n.getMessage("success.datasource.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("删除数据源失败", e);
             return ResultVOUtils.error("error.datasource.deleteFailed", ReportI18n.messageOf(e));
         }
@@ -172,7 +165,7 @@ public class ReportDatasourceController {
         try {
             reportDatasourceService.removeByIds(ids);
             return ResultVOUtils.success("success.datasource.deleted", ReportI18n.getMessage("success.datasource.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("批量删除数据源失败", e);
             return ResultVOUtils.error("error.datasource.deleteFailed", ReportI18n.messageOf(e));
         }
@@ -191,7 +184,7 @@ public class ReportDatasourceController {
             return ResultVO.success(
                     ReportI18n.getMessage(success ? "success.datasource.connectOk" : "error.datasource.connectFailedPlain"),
                     success);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("连接测试异常", e);
             return ResultVOUtils.<Boolean>error("error.datasource.connectFailed", ReportI18n.messageOf(e)).setData(false);
         }
@@ -211,7 +204,7 @@ public class ReportDatasourceController {
             return ResultVO.success(
                     ReportI18n.getMessage(success ? "success.datasource.connectOk" : "error.datasource.connectFailedPlain"),
                     success);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("连接测试异常(表单)", e);
             return ResultVOUtils.<Boolean>error("error.datasource.connectFailed", ReportI18n.messageOf(e)).setData(false);
         }
@@ -230,7 +223,7 @@ public class ReportDatasourceController {
         try {
             reportDatasourceService.updateEnabledStatus(id, enabled);
             return ResultVOUtils.success("success.datasource.enabledUpdated", ReportI18n.getMessage("success.datasource.enabledUpdated"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("更新启用状态失败", e);
             return ResultVOUtils.error("error.datasource.enabledFailed", ReportI18n.messageOf(e));
         }
@@ -247,7 +240,7 @@ public class ReportDatasourceController {
         try {
             List<String> tables = reportDatasourceService.getDatasourceTables(id);
             return ResultVOUtils.success("success.datasource.tablesLoaded", tables);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("获取表列表失败", e);
             return ResultVOUtils.error("error.datasource.tablesFailed", ReportI18n.messageOf(e));
         }
@@ -266,7 +259,7 @@ public class ReportDatasourceController {
         try {
             List<String> columns = reportDatasourceService.getTableColumns(id, tableName);
             return ResultVOUtils.success("success.datasource.columnsLoaded", columns);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("获取字段列表失败", e);
             return ResultVOUtils.error("error.datasource.columnsFailed", ReportI18n.messageOf(e));
         }
@@ -285,7 +278,7 @@ public class ReportDatasourceController {
         try {
             reportDatasourceService.initTableSchema(id, request.getTables(), request.getModelId());
             return ResultVOUtils.success("success.datasource.schemaInited", ReportI18n.getMessage("success.datasource.schemaInited"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("初始化Schema失败", e);
             return ResultVOUtils.error("error.datasource.schemaInitFailed", ReportI18n.messageOf(e));
         }
@@ -302,7 +295,7 @@ public class ReportDatasourceController {
         try {
             List<LogicalRelation> relations = reportDatasourceService.getLogicalRelations(id);
             return ResultVOUtils.success("success.datasource.relationsLoaded", relations);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("获取逻辑外键列表失败", e);
             return ResultVOUtils.error("error.datasource.relationsFailed", ReportI18n.messageOf(e));
         }
@@ -328,7 +321,7 @@ public class ReportDatasourceController {
             relation.setDescription(dto.getDescription());
             LogicalRelation created = reportDatasourceService.addLogicalRelation(id, relation);
             return ResultVOUtils.success("success.datasource.relationCreated", created);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("添加逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationCreateFailed", ReportI18n.messageOf(e));
         }
@@ -356,7 +349,7 @@ public class ReportDatasourceController {
             relation.setDescription(dto.getDescription());
             LogicalRelation updated = reportDatasourceService.updateLogicalRelation(id, relationId, relation);
             return ResultVOUtils.success("success.datasource.relationUpdated", updated);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("更新逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationUpdateFailed", ReportI18n.messageOf(e));
         }
@@ -375,7 +368,7 @@ public class ReportDatasourceController {
         try {
             reportDatasourceService.removeLogicalRelation(id, relationId);
             return ResultVOUtils.success("success.datasource.relationDeleted", ReportI18n.getMessage("success.datasource.relationDeleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("删除逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationDeleteFailed", ReportI18n.messageOf(e));
         }
@@ -394,7 +387,7 @@ public class ReportDatasourceController {
         try {
             List<LogicalRelation> saved = reportDatasourceService.saveLogicalRelations(id, logicalRelations);
             return ResultVOUtils.success("success.datasource.relationsSaved", saved);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("批量保存逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationsSaveFailed", ReportI18n.messageOf(e));
         }
@@ -413,7 +406,7 @@ public class ReportDatasourceController {
         try {
             SchemaDTO schemaDTO = reportDatasourceService.buildSchemaDTO(id, query);
             return ResultVOUtils.success("success.datasource.schemaBuilt", schemaDTO);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("构建SchemaDTO失败", e);
             return ResultVOUtils.error("error.datasource.schemaBuildFailed", ReportI18n.messageOf(e));
         }
@@ -448,7 +441,7 @@ public class ReportDatasourceController {
 
             SchemaDTO schemaDTO = reportDatasourceService.getTableRelations(datasourceId, query);
             return ResultVOUtils.success("success.datasource.tableSchemaLoaded", schemaDTO);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("获取表结构信息失败", e);
             return ResultVOUtils.error("error.datasource.tableSchemaFailed", ReportI18n.messageOf(e));
         }
@@ -466,7 +459,7 @@ public class ReportDatasourceController {
         try {
             List<SchemaSearchResultVO> results = reportDatasourceService.searchSchema(query);
             return ResultVOUtils.success("success.datasource.schemaSearched", results);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("搜索Schema失败", e);
             return ResultVOUtils.error("error.datasource.schemaSearchFailed", ReportI18n.messageOf(e));
         }
@@ -491,7 +484,7 @@ public class ReportDatasourceController {
             }
 
             return ResultVOUtils.success("success.datasource.builtinListLoaded", result);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("获取内置数据源列表失败", e);
             return ResultVOUtils.error("error.datasource.builtinListFailed", ReportI18n.messageOf(e));
         }

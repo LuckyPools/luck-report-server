@@ -1,8 +1,14 @@
 package com.luck.report.web.modules.report.controller.importexcel;
 
 import com.luck.report.core.excel.ExcelParseConfig;
+import com.luck.report.core.exception.ReportException;
 import com.luck.report.web.common.domain.vo.ResultVO;
+import com.luck.report.web.common.utils.ResultVOUtils;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.report.service.impl.ImportExcelService;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,6 +30,8 @@ import java.util.Map;
 @RequestMapping("${luck-report.servletPrefix:}/import")
 public class ImportExcelController {
 
+    private static final Logger log = LoggerFactory.getLogger(ImportExcelController.class);
+
     @Autowired
     @Qualifier("bean.importExcelService")
     private ImportExcelService importExcelService;
@@ -36,7 +44,15 @@ public class ImportExcelController {
      */
     @PostMapping("/import_excel")
     public ResultVO<Map<String, Object>> importExcel(@RequestParam("_excel_file") MultipartFile file) {
-        return ResultVO.success(importExcelService.importExcel(file));
+        try {
+            return ResultVO.success(importExcelService.importExcel(file));
+        } catch (ReportException e) {
+            log.error("导入 Excel 失败", e);
+            if (StringUtils.isNotBlank(e.getErrorCode())) {
+                return ResultVOUtils.error(e.getErrorCode(), e.getErrorArgs());
+            }
+            return ResultVOUtils.error("error.import.parseFailedWithMsg", ReportI18n.messageOf(e));
+        }
     }
 
     /**
@@ -47,7 +63,15 @@ public class ImportExcelController {
      */
     @PostMapping("/get_sheet")
     public ResultVO<List<Map<String, Object>>> getExcelSheet(@RequestParam("_excel_file") MultipartFile file) {
-        return ResultVO.success(importExcelService.getExcelSheet(file));
+        try {
+            return ResultVO.success(importExcelService.getExcelSheet(file));
+        } catch (ReportException e) {
+            log.error("获取 Excel Sheet 失败", e);
+            if (StringUtils.isNotBlank(e.getErrorCode())) {
+                return ResultVOUtils.error(e.getErrorCode(), e.getErrorArgs());
+            }
+            return ResultVOUtils.error("error.import.parseFailedWithMsg", ReportI18n.messageOf(e));
+        }
     }
 
     /**
@@ -79,9 +103,17 @@ public class ImportExcelController {
             @RequestParam(value = "decimalSymbol", defaultValue = ".") String decimalSymbol,
             @RequestParam(value = "dateTimeOrder", defaultValue = "DT") ExcelParseConfig.DateTimeOrder dateTimeOrder,
             @RequestParam(value = "outputDateFormat", defaultValue = "yyyy-MM-dd HH:mm:ss") String outputDateFormat) {
-        String json = importExcelService.parseExcelToJson(file, sheetIndex, headerRowIndex,
-                firstDataRowIndex, lastDataRowIndex, dateOrder, dateSeparator,
-                timeSeparator, decimalSymbol, dateTimeOrder, outputDateFormat);
-        return ResultVO.success(json);
+        try {
+            String json = importExcelService.parseExcelToJson(file, sheetIndex, headerRowIndex,
+                    firstDataRowIndex, lastDataRowIndex, dateOrder, dateSeparator,
+                    timeSeparator, decimalSymbol, dateTimeOrder, outputDateFormat);
+            return ResultVO.success(json);
+        } catch (ReportException e) {
+            log.error("解析 Excel 为 JSON 失败", e);
+            if (StringUtils.isNotBlank(e.getErrorCode())) {
+                return ResultVOUtils.error(e.getErrorCode(), e.getErrorArgs());
+            }
+            return ResultVOUtils.error("error.import.parseFailedWithMsg", ReportI18n.messageOf(e));
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.luck.report.web.modules.dataset.controller;
 
+import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
 import com.luck.report.web.locale.ReportI18n;
@@ -47,12 +48,7 @@ public class ReportDatasetController {
     @GetMapping("/list")
     public ResultVO<List<ReportDatasetVO>> list(
             @RequestParam(value = "enabled", required = false) Boolean enabled) {
-        try {
-            return ResultVOUtils.success("success.dataset.listLoaded", reportDatasetService.listByEnabled(enabled));
-        } catch (Exception e) {
-            log.error("查询公共数据集列表失败", e);
-            return ResultVOUtils.error("error.dataset.listFailed", ReportI18n.messageOf(e));
-        }
+        return ResultVOUtils.success("success.dataset.listLoaded", reportDatasetService.listByEnabled(enabled));
     }
 
     /**
@@ -63,12 +59,7 @@ public class ReportDatasetController {
      */
     @PostMapping("/page")
     public PageResultVO<ReportDatasetVO> listPage(@Valid @RequestBody ReportDatasetQueryDTO queryDTO) {
-        try {
-            return reportDatasetService.listPage(queryDTO);
-        } catch (Exception e) {
-            log.error("分页查询公共数据集失败", e);
-            return PageResultVO.error(ReportI18n.getMessage("error.dataset.pageFailed", ReportI18n.messageOf(e)));
-        }
+        return reportDatasetService.listPage(queryDTO);
     }
 
     /**
@@ -77,18 +68,10 @@ public class ReportDatasetController {
      * @param id 公共数据集ID
      * @return 公共数据集VO
      */
-    @GetMapping("/detail/{id}")
+    @GetMapping("/get/{id}")
     public ResultVO<ReportDatasetVO> getDetail(@PathVariable String id) {
-        try {
-            ReportDatasetVO vo = reportDatasetService.getById(id);
-            if (vo == null) {
-                return ResultVOUtils.error("error.dataset.notExist");
-            }
-            return ResultVOUtils.success("success.dataset.detailLoaded", vo);
-        } catch (Exception e) {
-            log.error("查询公共数据集详情失败", e);
-            return ResultVOUtils.error("error.dataset.detailFailed", ReportI18n.messageOf(e));
-        }
+        ReportDatasetVO vo = reportDatasetService.getById(id);
+        return ResultVOUtils.success("success.dataset.detailLoaded", vo);
     }
 
     /**
@@ -101,7 +84,7 @@ public class ReportDatasetController {
     public ResultVO<ReportDatasetVO> create(@Valid @RequestBody ReportDatasetSaveDTO dto) {
         try {
             return ResultVOUtils.success("success.dataset.created", reportDatasetService.create(dto));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("创建公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.createFailed", ReportI18n.messageOf(e));
         }
@@ -118,7 +101,7 @@ public class ReportDatasetController {
     public ResultVO<ReportDatasetVO> update(@PathVariable String id, @Valid @RequestBody ReportDatasetSaveDTO dto) {
         try {
             return ResultVOUtils.success("success.dataset.updated", reportDatasetService.update(id, dto));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("更新公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.updateFailed", ReportI18n.messageOf(e));
         }
@@ -135,7 +118,7 @@ public class ReportDatasetController {
         try {
             reportDatasetService.removeById(id);
             return ResultVOUtils.success("success.dataset.deleted", ReportI18n.getMessage("success.dataset.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("删除公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.deleteFailed", ReportI18n.messageOf(e));
         }
@@ -146,7 +129,7 @@ public class ReportDatasetController {
         try {
             reportDatasetService.removeByIds(ids);
             return ResultVOUtils.success("success.dataset.deleted", ReportI18n.getMessage("success.dataset.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("批量删除公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.deleteFailed", ReportI18n.messageOf(e));
         }
@@ -164,7 +147,7 @@ public class ReportDatasetController {
         try {
             reportDatasetService.updateEnabledStatus(id, enabled);
             return ResultVOUtils.success("success.dataset.enabledUpdated", ReportI18n.getMessage("success.dataset.enabledUpdated"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             log.error("更新公共数据集启用状态失败", e);
             return ResultVOUtils.error("error.dataset.enabledFailed", ReportI18n.messageOf(e));
         }

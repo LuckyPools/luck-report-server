@@ -85,9 +85,8 @@ public interface ReportDatasourceService {
      *
      * @param id 数据源ID
      * @return 表名列表
-     * @throws Exception 数据库访问异常
      */
-    List<String> getDatasourceTables(String id) throws Exception;
+    List<String> getDatasourceTables(String id);
 
     /**
      * 获取表的字段列表
@@ -95,9 +94,8 @@ public interface ReportDatasourceService {
      * @param id        数据源ID
      * @param tableName 表名
      * @return 字段名列表
-     * @throws Exception 数据库访问异常
      */
-    List<String> getTableColumns(String id, String tableName) throws Exception;
+    List<String> getTableColumns(String id, String tableName);
 
     /**
      * 初始化表Schema到向量数据库
@@ -105,9 +103,8 @@ public interface ReportDatasourceService {
      * @param id      数据源ID
      * @param tables  需要初始化的表名列表
      * @param modelId 嵌入模型配置ID，为null时使用默认嵌入模型
-     * @throws Exception 数据库访问或向量化异常
      */
-    void initTableSchema(String id, List<String> tables, String modelId) throws Exception;
+    void initTableSchema(String id, List<String> tables, String modelId);
 
     /**
      * 更新数据源启用状态

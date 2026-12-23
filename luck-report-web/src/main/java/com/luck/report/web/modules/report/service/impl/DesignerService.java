@@ -20,6 +20,7 @@ import com.luck.report.web.modules.report.domain.vo.report.ReportDefinitionVo;
 import com.luck.report.web.modules.report.domain.vo.report.ReportProviderDetailVo;
 import com.luck.report.web.modules.report.domain.vo.report.ReportProviderVo;
 import com.luck.report.web.exception.ReportDesignException;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.utils.ReportIdXmlUtils;
 import com.luck.report.web.utils.ReportUtils;
 import org.antlr.v4.runtime.CharStream;
@@ -329,35 +330,30 @@ public class DesignerService implements ApplicationContextAware {
      * @return 分页结果
      */
     public PageResultVO<ReportFile> queryReports(ReportQueryDTO queryDTO) {
-        try {
-            String provider = queryDTO.getProvider();
-            String reportName = queryDTO.getReportName();
-            String directory = queryDTO.getDirectory();
-            int pageNum = queryDTO.getPageNum() == null ? 1 : queryDTO.getPageNum();
-            int pageSize = queryDTO.getPageSize() == null ? 10 : queryDTO.getPageSize();
+        String provider = queryDTO.getProvider();
+        String reportName = queryDTO.getReportName();
+        String directory = queryDTO.getDirectory();
+        int pageNum = queryDTO.getPageNum() == null ? 1 : queryDTO.getPageNum();
+        int pageSize = queryDTO.getPageSize() == null ? 10 : queryDTO.getPageSize();
 
-            ReportProvider targetProvider = findProviderByPrefix(provider);
-            if (targetProvider == null) {
-                return PageResultVO.error("Report provider not found");
-            }
-
-            Map<String, Object> params = new HashMap<>(4);
-            if (directory != null && !directory.isEmpty()) {
-                params.put("path", directory);
-            }
-            if (reportName != null && !reportName.isEmpty()) {
-                params.put("name", reportName);
-            }
-            params.put("includeDirectory", Boolean.FALSE);
-
-            ReportFilePage result = targetProvider.pageReportFiles(pageNum, pageSize, params);
-            List<ReportFile> records = result == null ? Collections.emptyList() : result.getRecords();
-            long total = result == null ? 0L : result.getTotal();
-            return PageResultVO.success(records, total, pageNum, pageSize);
-        } catch (Exception e) {
-            logger.error("查询报表列表异常", e);
-            return PageResultVO.error("Failed to query report list: " + e.getMessage());
+        ReportProvider targetProvider = findProviderByPrefix(provider);
+        if (targetProvider == null) {
+            return PageResultVO.error(ReportI18n.getMessage("error.report.providerNotFound", provider));
         }
+
+        Map<String, Object> params = new HashMap<>(4);
+        if (directory != null && !directory.isEmpty()) {
+            params.put("path", directory);
+        }
+        if (reportName != null && !reportName.isEmpty()) {
+            params.put("name", reportName);
+        }
+        params.put("includeDirectory", Boolean.FALSE);
+
+        ReportFilePage result = targetProvider.pageReportFiles(pageNum, pageSize, params);
+        List<ReportFile> records = result == null ? Collections.emptyList() : result.getRecords();
+        long total = result == null ? 0L : result.getTotal();
+        return PageResultVO.success(records, total, pageNum, pageSize);
     }
 
     /**

@@ -3,6 +3,7 @@ package com.luck.report.web.modules.datasource.service.impl;
 import com.luck.report.core.exception.ReportBizException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.luck.report.web.locale.ReportI18n;
 import com.luck.report.web.modules.vector.service.impl.AgentVectorStore;
 import com.luck.report.web.utils.SnowflakeIdGenerator;
 import com.luck.report.web.common.domain.vo.PageResultVO;
@@ -261,25 +262,33 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
     }
 
     @Override
-    public List<String> getDatasourceTables(String id) throws Exception {
+    public List<String> getDatasourceTables(String id) {
         ReportDatasource reportDatasource = reportDatasourceMapper.selectById(id);
         if (reportDatasource == null) {
             throw new ReportBizException("error.datasource.notExistId", id);
         }
-        return dynamicDatasourceManager.getDatasourceTables(reportDatasource);
+        try {
+            return dynamicDatasourceManager.getDatasourceTables(reportDatasource);
+        } catch (Exception e) {
+            throw new ReportBizException(ReportI18n.messageOf(e), e);
+        }
     }
 
     @Override
-    public List<String> getTableColumns(String id, String tableName) throws Exception {
+    public List<String> getTableColumns(String id, String tableName) {
         ReportDatasource reportDatasource = reportDatasourceMapper.selectById(id);
         if (reportDatasource == null) {
             throw new ReportBizException("error.datasource.notExistId", id);
         }
-        return dynamicDatasourceManager.getTableColumns(reportDatasource, tableName);
+        try {
+            return dynamicDatasourceManager.getTableColumns(reportDatasource, tableName);
+        } catch (Exception e) {
+            throw new ReportBizException(ReportI18n.messageOf(e), e);
+        }
     }
 
     @Override
-    public void initTableSchema(String id, List<String> tables, String modelId) throws Exception {
+    public void initTableSchema(String id, List<String> tables, String modelId) {
         ReportDatasource reportDatasource = reportDatasourceMapper.selectById(id);
         if (reportDatasource == null) {
             throw new ReportBizException("error.datasource.notExistId", id);

@@ -1,5 +1,6 @@
 package com.luck.report.web.modules.modelconfig.controller;
 
+import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.modules.modelconfig.converter.ModelConfigConverter;
 import com.luck.report.web.modules.modelconfig.domain.dto.ModelConfigDTO;
@@ -41,12 +42,8 @@ public class ModelConfigController {
      */
     @GetMapping("/list")
     public ResultVO<List<ModelConfigDTO>> list() {
-        try {
-            List<ModelConfigDTO> configs = modelConfigDataService.list();
-            return ResultVO.success("获取模型配置列表成功", sanitizeList(configs));
-        } catch (Exception e) {
-            return ResultVO.error("Failed to get model configuration list: " + e.getMessage());
-        }
+        List<ModelConfigDTO> configs = modelConfigDataService.list();
+        return ResultVO.success("获取模型配置列表成功", sanitizeList(configs));
     }
 
     /**
@@ -57,29 +54,18 @@ public class ModelConfigController {
      */
     @PostMapping("/page")
     public PageResultVO<ModelConfigDTO> listPage(@Valid @RequestBody ModelConfigQueryDTO queryDTO) {
-        try {
-            PageResultVO<ModelConfigDTO> pageResult = modelConfigDataService.listPage(queryDTO);
-            if (pageResult.getRecords() != null) {
-                pageResult.setRecords(sanitizeList(pageResult.getRecords()));
-            }
-            return pageResult;
-        } catch (Exception e) {
-            return PageResultVO.error(ReportI18n.getMessage("error.model.pageFailed", ReportI18n.messageOf(e)));
+        PageResultVO<ModelConfigDTO> pageResult = modelConfigDataService.listPage(queryDTO);
+        if (pageResult.getRecords() != null) {
+            pageResult.setRecords(sanitizeList(pageResult.getRecords()));
         }
+        return pageResult;
     }
 
-    @GetMapping("/detail/{id}")
+    @GetMapping("/get/{id}")
     public ResultVO<ModelConfigDTO> getDetail(@PathVariable String id) {
-        try {
-            ModelConfig entity = modelConfigDataService.getById(id);
-            if (entity == null) {
-                return ResultVOUtils.error("error.model.configNotFound");
-            }
-            return ResultVOUtils.success("success.model.detailLoaded",
-                    sanitize(ModelConfigConverter.toDTO(entity)));
-        } catch (Exception e) {
-            return ResultVOUtils.error("error.model.detailFailed", ReportI18n.messageOf(e));
-        }
+        ModelConfig entity = modelConfigDataService.getById(id);
+        return ResultVOUtils.success("success.model.detailLoaded",
+                sanitize(ModelConfigConverter.toDTO(entity)));
     }
 
     /**
@@ -93,7 +79,7 @@ public class ModelConfigController {
         try {
             modelConfigDataService.create(config);
             return ResultVOUtils.success("success.model.saved", ReportI18n.getMessage("success.model.saved"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.saveFailed", ReportI18n.messageOf(e));
         }
     }
@@ -111,7 +97,7 @@ public class ModelConfigController {
             config.setId(id);
             modelConfigDataService.update(config);
             return ResultVOUtils.success("success.model.updated", ReportI18n.getMessage("success.model.updated"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.updateFailed", ReportI18n.messageOf(e));
         }
     }
@@ -127,7 +113,7 @@ public class ModelConfigController {
         try {
             modelConfigDataService.removeById(id);
             return ResultVOUtils.success("success.model.deleted", ReportI18n.getMessage("success.model.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.deleteFailed", ReportI18n.messageOf(e));
         }
     }
@@ -137,7 +123,7 @@ public class ModelConfigController {
         try {
             modelConfigDataService.removeByIds(ids);
             return ResultVOUtils.success("success.model.deleted", ReportI18n.getMessage("success.model.deleted"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.deleteFailed", ReportI18n.messageOf(e));
         }
     }
@@ -159,7 +145,7 @@ public class ModelConfigController {
             }
             modelConfigDataService.disable(id);
             return ResultVOUtils.success("success.model.disabled", ReportI18n.getMessage("success.model.disabled"));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error(
                     Boolean.TRUE.equals(enabled) ? "error.model.enableFailed" : "error.model.disableFailed",
                     ReportI18n.messageOf(e));
@@ -178,7 +164,7 @@ public class ModelConfigController {
             ModelType type = ModelType.fromCode(modelType);
             List<ModelConfigDTO> enabledConfigs = modelConfigDataService.listEnabledByType(type);
             return ResultVOUtils.success("success.model.enabledListLoaded", sanitizeList(enabledConfigs));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.enabledListFailed", ReportI18n.messageOf(e));
         }
     }

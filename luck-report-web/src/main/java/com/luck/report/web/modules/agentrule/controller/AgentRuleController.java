@@ -1,5 +1,6 @@
 package com.luck.report.web.modules.agentrule.controller;
 
+import com.luck.report.core.exception.ReportBizException;
 import com.luck.report.web.common.domain.vo.PageResultVO;
 import com.luck.report.web.common.domain.vo.ResultVO;
 import com.luck.report.web.locale.ReportI18n;
@@ -37,7 +38,7 @@ public class AgentRuleController {
     public ResultVO<AgentRulePromptVO> prompt() {
         try {
             return ResultVOUtils.success("success.agentRule.promptLoaded", agentRuleService.buildPrompt());
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.promptFailed", ReportI18n.messageOf(e));
         }
     }
@@ -48,17 +49,10 @@ public class AgentRuleController {
      * @param id 规则ID
      * @return 规则详情
      */
-    @GetMapping("/detail/{id}")
+    @GetMapping("/get/{id}")
     public ResultVO<AgentRuleDTO> getById(@PathVariable("id") String id) {
-        try {
-            AgentRuleDTO rule = agentRuleService.getById(id);
-            if (rule == null) {
-                return ResultVOUtils.error("error.agentRule.notFound");
-            }
-            return ResultVOUtils.success("success.agentRule.detailLoaded", rule);
-        } catch (Exception e) {
-            return ResultVOUtils.error("error.agentRule.detailFailed", ReportI18n.messageOf(e));
-        }
+        AgentRuleDTO rule = agentRuleService.getById(id);
+        return ResultVOUtils.success("success.agentRule.detailLoaded", rule);
     }
 
     /**
@@ -71,7 +65,7 @@ public class AgentRuleController {
     public ResultVO<AgentRuleDTO> create(@Valid @RequestBody AgentRuleDTO dto) {
         try {
             return ResultVOUtils.success("success.agentRule.saved", agentRuleService.create(dto));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.saveFailed", ReportI18n.messageOf(e));
         }
     }
@@ -88,7 +82,7 @@ public class AgentRuleController {
                                          @Valid @RequestBody AgentRuleDTO dto) {
         try {
             return ResultVOUtils.success("success.agentRule.updated", agentRuleService.update(id, dto));
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.updateFailed", ReportI18n.messageOf(e));
         }
     }
@@ -107,7 +101,7 @@ public class AgentRuleController {
             AgentRuleDTO rule = agentRuleService.updateEnabledStatus(id, enabled);
             String key = Boolean.TRUE.equals(enabled) ? "success.agentRule.enabled" : "success.agentRule.disabled";
             return ResultVOUtils.success(key, rule);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error(
                     Boolean.TRUE.equals(enabled) ? "error.agentRule.enableFailed" : "error.agentRule.disableFailed",
                     ReportI18n.messageOf(e));
@@ -126,7 +120,7 @@ public class AgentRuleController {
             boolean result = agentRuleService.removeById(id);
             return result ? ResultVOUtils.success("success.agentRule.deleted", true)
                     : ResultVOUtils.<Boolean>error("error.agentRule.deleteFailed");
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.deleteFailed", ReportI18n.messageOf(e));
         }
     }
@@ -142,7 +136,7 @@ public class AgentRuleController {
         try {
             agentRuleService.removeByIds(ids);
             return ResultVOUtils.success("success.agentRule.deleted", true);
-        } catch (Exception e) {
+        } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.deleteFailed", ReportI18n.messageOf(e));
         }
     }
@@ -155,10 +149,6 @@ public class AgentRuleController {
      */
     @PostMapping("/page")
     public PageResultVO<AgentRuleDTO> listPage(@Valid @RequestBody AgentRuleQueryDTO queryDTO) {
-        try {
-            return agentRuleService.listPage(queryDTO);
-        } catch (Exception e) {
-            return PageResultVO.error(ReportI18n.getMessage("error.agentRule.pageFailed", ReportI18n.messageOf(e)));
-        }
+        return agentRuleService.listPage(queryDTO);
     }
 }
