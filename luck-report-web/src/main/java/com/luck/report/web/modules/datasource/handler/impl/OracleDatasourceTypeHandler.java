@@ -23,8 +23,12 @@ public class OracleDatasourceTypeHandler implements DatasourceTypeHandler {
         if (!hasRequiredConnectionFields(datasource)) {
             return datasource.getConnectionUrl();
         }
+        String dbName = datasource.getDatabaseName();
+        if (dbName != null && dbName.contains("|")) {
+            dbName = dbName.split("\\|")[0];
+        }
         return String.format("jdbc:oracle:thin:@%s:%d:%s",
-                datasource.getHost(), datasource.getPort(), datasource.getDatabaseName());
+                datasource.getHost(), datasource.getPort(), dbName);
     }
 
     @Override

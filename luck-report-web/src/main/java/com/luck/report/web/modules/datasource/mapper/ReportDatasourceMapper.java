@@ -38,7 +38,15 @@ public interface ReportDatasourceMapper {
     ReportDatasource selectById(@Param("id") String id);
 
     /**
-     * 按条件查询数据源列表（非分页）；name 精确匹配，type/enabled 可选，queryDTO 为空条件时查全部
+     * 按名称查询数据源
+     *
+     * @param name 数据源名称（精确匹配）
+     * @return 数据源实体，不存在返回null
+     */
+    ReportDatasource selectByNameIgnoreDelFlag(@Param("name") String name);
+
+    /**
+     * 按条件查询数据源列表
      *
      * @param queryDTO 查询条件
      * @return 数据源列表
@@ -52,6 +60,14 @@ public interface ReportDatasourceMapper {
      * @return 影响行数
      */
     int deleteById(@Param("id") String id);
+
+    /**
+     * 根据ID物理删除数据源
+     *
+     * @param id 数据源ID
+     * @return 影响行数
+     */
+    int hardDeleteById(@Param("id") String id);
 
     /**
      * 更新连接测试状态

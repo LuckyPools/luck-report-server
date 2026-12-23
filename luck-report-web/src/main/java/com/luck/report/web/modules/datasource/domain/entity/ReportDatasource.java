@@ -57,6 +57,11 @@ public class ReportDatasource extends DataEntity<ReportDatasource> {
     private String connectionUrl;
 
     /**
+     * JDBC驱动类名
+     */
+    private String driverClassName;
+
+    /**
      * 是否启用
      */
     private Boolean enabled;

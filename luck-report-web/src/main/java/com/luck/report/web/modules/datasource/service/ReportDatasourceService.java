@@ -73,6 +73,14 @@ public interface ReportDatasourceService {
     boolean testConnection(String id);
 
     /**
+     * 测试数据源连接
+     *
+     * @param reportDatasource 数据源实体
+     * @return 连接是否成功
+     */
+    boolean testConnection(ReportDatasource reportDatasource);
+
+    /**
      * 获取数据源的表列表
      *
      * @param id 数据源ID

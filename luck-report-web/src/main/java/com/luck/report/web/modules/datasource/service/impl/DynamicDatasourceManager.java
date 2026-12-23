@@ -10,6 +10,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import javax.annotation.PreDestroy;
 import java.sql.Connection;
@@ -48,13 +49,17 @@ public class DynamicDatasourceManager {
     public HikariDataSource createDatasourcePool(ReportDatasource datasource) {
         DatasourceTypeHandler handler = handlerRegistry.getRequired(datasource.getType());
         String jdbcUrl = handler.resolveConnectionUrl(datasource);
-        String driverClassName = ReportDatasourceTypeEnum.getDriverByTypeName(datasource.getType());
+        String driverClassName = StringUtils.hasText(datasource.getDriverClassName())
+                ? datasource.getDriverClassName()
+                : ReportDatasourceTypeEnum.getDriverByTypeName(datasource.getType());
 
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl(jdbcUrl);
         config.setUsername(datasource.getUsername());
         config.setPassword(SensitiveConfigCipher.decrypt(datasource.getPassword()));
-        config.setDriverClassName(driverClassName);
+        if (StringUtils.hasText(driverClassName)) {
+            config.setDriverClassName(driverClassName);
+        }
         config.setMaximumPoolSize(10);
         config.setMinimumIdle(2);
         config.setPoolName("datasource-" + datasource.getId() + "-pool");

@@ -17,7 +17,8 @@ public enum ReportDatasourceTypeEnum {
     DAMENG(5, "dameng", "达梦", "dm.jdbc.driver.DmDriver"),
     SQL_SERVER(6, "sqlserver", "SQL Server", "com.microsoft.sqlserver.jdbc.SQLServerDriver"),
     ORACLE(7, "oracle", "Oracle", "oracle.jdbc.OracleDriver"),
-    HIVE(8, "hive", "Hive", "org.apache.hive.jdbc.HiveDriver");
+    HIVE(8, "hive", "Hive", "org.apache.hive.jdbc.HiveDriver"),
+    CUSTOM(9, "custom", "自定义", null);
 
     /**
      * 类型编码

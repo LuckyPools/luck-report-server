@@ -31,6 +31,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -84,13 +85,17 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public ReportDatasourceVO create(ReportDatasource reportDatasource) {
+        ReportDatasource existing = reportDatasourceMapper.selectByNameIgnoreDelFlag(reportDatasource.getName());
+        if (existing != null && (existing.getDelFlag() == null || existing.getDelFlag() == 0)) {
+            throw new ReportBizException("error.datasource.nameExists", reportDatasource.getName());
+        }
         DatasourceTypeHandler handler = handlerRegistry.getRequired(reportDatasource.getType());
         String connectionUrl = handler.resolveConnectionUrl(reportDatasource);
         if (StringUtils.isNotBlank(connectionUrl)) {
             reportDatasource.setConnectionUrl(connectionUrl);
         }
-
         if (reportDatasource.getEnabled() == null) {
             reportDatasource.setEnabled(false);
         }
@@ -105,7 +110,6 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
         }
         reportDatasource.setPassword(SensitiveConfigCipher.encrypt(reportDatasource.getPassword()));
 
-        reportDatasource.setId(SnowflakeIdGenerator.generateId());
         String userId = SecurityUtils.getCurrentUserId();
         LocalDateTime now = LocalDateTime.now();
         reportDatasource.setCreateBy(userId);
@@ -114,14 +118,30 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
         reportDatasource.setUpdateTime(now);
         reportDatasource.setDelFlag(0);
 
-        reportDatasourceMapper.insert(reportDatasource);
+        if (existing != null) {
+            reportDatasourceMapper.hardDeleteById(existing.getId());
+        }
+        reportDatasource.setId(SnowflakeIdGenerator.generateId());
+        try {
+            reportDatasourceMapper.insert(reportDatasource);
+        } catch (DuplicateKeyException e) {
+            throw new ReportBizException("error.datasource.nameExists", reportDatasource.getName());
+        }
         buildinDatasourceLoader.addOrUpdateDatasource(reportDatasource);
         log.info("创建数据源: id={}, name={}, type={}", reportDatasource.getId(), reportDatasource.getName(), reportDatasource.getType());
         return toVO(reportDatasource);
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public ReportDatasourceVO update(String id, ReportDatasource reportDatasource) {
+        ReportDatasource sameName = reportDatasourceMapper.selectByNameIgnoreDelFlag(reportDatasource.getName());
+        if (sameName != null && !sameName.getId().equals(id)) {
+            if (sameName.getDelFlag() == null || sameName.getDelFlag() == 0) {
+                throw new ReportBizException("error.datasource.nameExists", reportDatasource.getName());
+            }
+            reportDatasourceMapper.hardDeleteById(sameName.getId());
+        }
         DatasourceTypeHandler handler = handlerRegistry.getRequired(reportDatasource.getType());
         String connectionUrl = handler.resolveConnectionUrl(reportDatasource);
         if (StringUtils.isNotBlank(connectionUrl)) {
@@ -148,7 +168,11 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
 
         reportDatasource.setUpdateBy(SecurityUtils.getCurrentUserId());
         reportDatasource.setUpdateTime(LocalDateTime.now());
-        reportDatasourceMapper.updateById(reportDatasource);
+        try {
+            reportDatasourceMapper.updateById(reportDatasource);
+        } catch (DuplicateKeyException e) {
+            throw new ReportBizException("error.datasource.nameExists", reportDatasource.getName());
+        }
         dynamicDatasourceManager.removeDatasourcePool(id);
         ReportDatasource updated = reportDatasourceMapper.selectById(id);
         buildinDatasourceLoader.addOrUpdateDatasource(updated);
@@ -206,6 +230,33 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
             reportDatasourceMapper.updateTestStatusById(id, DatasourceTestStatusEnum.FAILED.getValue(), LocalDateTime.now());
             log.error("数据源连接测试异常: id={}, error={}", id, e.getMessage());
             return false;
+        }
+    }
+
+    @Override
+    public boolean testConnection(ReportDatasource reportDatasource) {
+        if (StringUtils.isBlank(reportDatasource.getPassword()) && StringUtils.isNotBlank(reportDatasource.getId())) {
+            ReportDatasource existing = reportDatasourceMapper.selectById(reportDatasource.getId());
+            if (existing != null && StringUtils.isNotBlank(existing.getPassword())) {
+                reportDatasource.setPassword(existing.getPassword());
+            }
+        }
+        DatasourceTypeHandler handler = handlerRegistry.getRequired(reportDatasource.getType());
+        String connectionUrl = handler.resolveConnectionUrl(reportDatasource);
+        if (StringUtils.isNotBlank(connectionUrl)) {
+            reportDatasource.setConnectionUrl(connectionUrl);
+        }
+        String tempId = "test-" + System.nanoTime();
+        reportDatasource.setId(tempId);
+        try {
+            boolean success = dynamicDatasourceManager.testConnection(reportDatasource);
+            log.info("数据源连接测试: name={}, type={}, result={}", reportDatasource.getName(), reportDatasource.getType(), success);
+            return success;
+        } catch (Exception e) {
+            log.error("数据源连接测试异常: name={}, error={}", reportDatasource.getName(), e.getMessage());
+            return false;
+        } finally {
+            dynamicDatasourceManager.removeDatasourcePool(tempId);
         }
     }
 
@@ -486,6 +537,7 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
                 .databaseName(reportDatasource.getDatabaseName())
                 .username(reportDatasource.getUsername())
                 .connectionUrl(reportDatasource.getConnectionUrl())
+                .driverClassName(reportDatasource.getDriverClassName())
                 .enabled(reportDatasource.getEnabled())
                 .testStatus(reportDatasource.getTestStatus())
                 .description(reportDatasource.getDescription())

@@ -51,8 +51,8 @@ public class ReportDatasourceController {
     public ResultVO<List<ReportDatasourceTypeDTO>> getDatasourceTypes() {
         List<ReportDatasourceTypeEnum> supportedTypes = Arrays.asList(
                 ReportDatasourceTypeEnum.MYSQL, ReportDatasourceTypeEnum.POSTGRESQL,
-                ReportDatasourceTypeEnum.DAMENG, ReportDatasourceTypeEnum.SQL_SERVER,
-                ReportDatasourceTypeEnum.ORACLE, ReportDatasourceTypeEnum.HIVE);
+                ReportDatasourceTypeEnum.SQL_SERVER, ReportDatasourceTypeEnum.ORACLE,
+                ReportDatasourceTypeEnum.DAMENG, ReportDatasourceTypeEnum.HIVE);
 
         List<ReportDatasourceTypeDTO> types = supportedTypes.stream()
                 .map(type -> ReportDatasourceTypeDTO.builder()
@@ -193,6 +193,26 @@ public class ReportDatasourceController {
                     success);
         } catch (Exception e) {
             log.error("连接测试异常", e);
+            return ResultVOUtils.<Boolean>error("error.datasource.connectFailed", ReportI18n.messageOf(e)).setData(false);
+        }
+    }
+
+    /**
+     * 测试数据源连接
+     *
+     * @param vo 数据源VO（含表单填写的连接信息）
+     * @return 测试结果
+     */
+    @PostMapping("/test_connection")
+    public ResultVO<Boolean> testConnectionByForm(@RequestBody ReportDatasourceVO vo) {
+        try {
+            ReportDatasource entity = toEntity(vo);
+            boolean success = reportDatasourceService.testConnection(entity);
+            return ResultVO.success(
+                    ReportI18n.getMessage(success ? "success.datasource.connectOk" : "error.datasource.connectFailedPlain"),
+                    success);
+        } catch (Exception e) {
+            log.error("连接测试异常(表单)", e);
             return ResultVOUtils.<Boolean>error("error.datasource.connectFailed", ReportI18n.messageOf(e)).setData(false);
         }
     }
@@ -494,6 +514,7 @@ public class ReportDatasourceController {
         entity.setUsername(vo.getUsername());
         entity.setPassword(vo.getPassword());
         entity.setConnectionUrl(vo.getConnectionUrl());
+        entity.setDriverClassName(vo.getDriverClassName());
         entity.setEnabled(vo.getEnabled());
         entity.setDescription(vo.getDescription());
         entity.setCreateBy(vo.getCreateBy());
