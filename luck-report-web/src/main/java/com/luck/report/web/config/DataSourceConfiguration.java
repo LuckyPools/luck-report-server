@@ -21,7 +21,10 @@ import javax.sql.DataSource;
  */
 @Slf4j
 @Configuration
-@AutoConfigureAfter(name = "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration")
+@AutoConfigureAfter(name = {
+        "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration",
+        "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration"
+})
 @EnableConfigurationProperties(ReportDataSourceProperties.class)
 public class DataSourceConfiguration {
 
