@@ -141,6 +141,7 @@ CREATE TABLE IF NOT EXISTS luck_report_datasource (
     username VARCHAR(100),
     password VARCHAR(1024),
     connection_url VARCHAR(500),
+    driver_class_name VARCHAR(255),
     is_enabled SMALLINT NOT NULL,
     test_status VARCHAR(20) NOT NULL,
     description VARCHAR(500),

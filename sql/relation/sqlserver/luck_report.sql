@@ -151,6 +151,7 @@ CREATE TABLE luck_report_datasource (
     username        NVARCHAR(100),
     password        NVARCHAR(1024),
     connection_url  NVARCHAR(500),
+    driver_class_name NVARCHAR(255),
     is_enabled      BIT NOT NULL,
     test_status     NVARCHAR(20) NOT NULL,
     description     NVARCHAR(500),
