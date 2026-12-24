@@ -24,7 +24,7 @@ import java.util.Random;
  * @author luck
  */
 @Order(Ordered.HIGHEST_PRECEDENCE)
-@ControllerAdvice(basePackages = "com.luck.report.web")
+@ControllerAdvice(basePackages = "com.luck.report")
 public class ReportExceptionHandler {
 
     /**

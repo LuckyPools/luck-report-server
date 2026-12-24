@@ -73,11 +73,7 @@ public class ReportParser {
             Collections.sort(report.getRows());
             Collections.sort(report.getColumns());
         } catch (DocumentException ex) {
-            throw new ReportParseException(buildXmlSyntaxMessage(ex));
-        } catch (ReportParseException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            throw new ReportParseException(ex);
+            throw buildXmlSyntaxException(ex);
         }
         rebuild(report);
         return report;
@@ -97,7 +93,8 @@ public class ReportParser {
     }
 
     /**
-     * 方法说明：解析单个子元素，失败时带上标签名构造异常，便于定位出错的 XML 片段
+     * 解析单个子元素并挂到报表定义
+     *
      * @param ele 当前子元素，不可为空
      * @param report 报表定义对象，不可为空
      */
@@ -106,13 +103,7 @@ public class ReportParser {
         if (parser == null) {
             return;
         }
-        Object target;
-        try {
-            target = parser.parse(ele);
-        } catch (Exception ex) {
-            throw new ReportParseException("解析 <" + ele.getName() + "> 元素失败：" + resolveExceptionMessage(ex));
-        }
-        attachTarget(ele, target, report);
+        attachTarget(ele, parser.parse(ele), report);
     }
 
     /**
@@ -153,29 +144,31 @@ public class ReportParser {
     }
 
     /**
-     * 方法说明：将 dom4j 的 XML 语法异常格式化为带行列号的中文提示
-     * @param ex dom4j 抛出的文档异常，不可为空
-     * @return 形如「XML 语法错误（第 X 行第 Y 列）：原因」的提示文本
+     * 将 XML 语法异常转为带文案编码的解析异常
+     *
+     * @param ex dom4j 文档异常，不可为空
+     * @return 带行列号或原因摘要的解析异常
      */
-    private String buildXmlSyntaxMessage(DocumentException ex) {
+    private ReportParseException buildXmlSyntaxException(DocumentException ex) {
         Throwable nested = ex.getNestedException();
         if (nested instanceof SAXParseException) {
             SAXParseException se = (SAXParseException) nested;
-            return "XML 语法错误（第 " + se.getLineNumber() + " 行第 " + se.getColumnNumber()
-                    + " 列）：" + se.getMessage();
+            return new ReportParseException("error.report.xmlSyntaxAt",
+                    se.getLineNumber(), se.getColumnNumber(), getExceptionMessage(se));
         }
-        return "XML 语法错误：" + resolveExceptionMessage(ex);
+        return new ReportParseException("error.report.xmlSyntax", getExceptionMessage(ex));
     }
 
     /**
-     * 方法说明：提取异常的可读消息，消息为空时退回异常类名
+     * 取异常消息；为空时用异常类名
+     *
      * @param ex 任意异常，不可为空
      * @return 异常消息或类名
      */
-    private String resolveExceptionMessage(Exception ex) {
+    private String getExceptionMessage(Throwable ex) {
         String msg = ex.getMessage();
         if (msg == null || msg.trim().isEmpty()) {
-            msg = ex.getClass().getSimpleName();
+            return ex.getClass().getSimpleName();
         }
         return msg;
     }

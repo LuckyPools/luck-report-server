@@ -7,6 +7,7 @@ import com.luck.report.core.definition.ReportDefinition;
 import com.luck.report.core.definition.ReportDefinitionWrapper;
 import com.luck.report.core.dsl.ReportParserLexer;
 import com.luck.report.core.dsl.ReportParserParser;
+import com.luck.report.core.exception.ReportException;
 import com.luck.report.core.export.ReportRender;
 import com.luck.report.core.expression.ErrorInfo;
 import com.luck.report.core.expression.ScriptErrorListener;
@@ -43,12 +44,8 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -61,11 +58,6 @@ import java.util.stream.Collectors;
 public class DesignerService implements ApplicationContextAware {
 
     private static final Logger logger = LoggerFactory.getLogger(DesignerService.class);
-
-    /**
-     * 异常消息中的单元格名模式：如 [B3]、[AB12]，用于回查 XML 定义行号
-     */
-    private static final Pattern CELL_NAME_IN_MESSAGE = Pattern.compile("\\[([A-Za-z]{1,3}\\d+)\\]");
 
     private final List<ReportProvider> reportProviders = new ArrayList<>();
 
@@ -204,72 +196,14 @@ public class DesignerService implements ApplicationContextAware {
                 reportName = "virtual-parse";
             }
             return new ReportDefinitionVo(reportDef, reportName);
-        } catch (ReportDesignException e) {
+        } catch (ReportException e) {
             throw e;
         } catch (Exception e) {
             logger.error("Parse Report XML Exception", e);
-            String msg = e.getMessage();
-            if (msg == null || msg.trim().isEmpty()) {
-                msg = e.getClass().getSimpleName();
-            }
-            throw new ReportDesignException(appendCellDefinitionLineHint(msg, content));
+            throw new ReportDesignException(e);
         } finally {
             IOUtils.closeQuietly(inputStream);
         }
-    }
-
-    /**
-     * 为解析失败消息追加单元格定义行号
-     *
-     * @param msg 解析失败的异常消息，可为空（为空时原样返回）
-     * @param content 原始报表 XML 全文，可为空（为空时原样返回）
-     * @return 追加行号提示后的消息；无法定位时返回原消息
-     */
-    private String appendCellDefinitionLineHint(String msg, String content) {
-        if (msg == null || msg.trim().isEmpty() || content == null || content.isEmpty()) {
-            return msg;
-        }
-        Set<String> cellNames = new LinkedHashSet<>();
-        Matcher matcher = CELL_NAME_IN_MESSAGE.matcher(msg);
-        while (matcher.find()) {
-            cellNames.add(matcher.group(1));
-        }
-        if (cellNames.isEmpty()) {
-            return msg;
-        }
-        List<String> lineHints = new ArrayList<>();
-        for (String cellName : cellNames) {
-            int line = findCellDefinitionLine(content, cellName);
-            if (line > 0) {
-                lineHints.add(cellName + " 定义位于第 " + line + " 行");
-            }
-        }
-        if (lineHints.isEmpty()) {
-            return msg;
-        }
-        return msg + "（" + String.join("；", lineHints) + "）";
-    }
-
-    /**
-     * 查找单元格定义所在行号
-     *
-     * @param content 原始报表 XML 全文，不可为空
-     * @param cellName 单元格名（如 B3），不可为空
-     * @return 1 起始的行号；未找到返回 -1
-     */
-    private int findCellDefinitionLine(String content, String cellName) {
-        Pattern namePattern = Pattern.compile("name\\s*=\\s*[\"']" + Pattern.quote(cellName) + "[\"']");
-        Matcher matcher = namePattern.matcher(content);
-        if (!matcher.find()) {
-            return -1;
-        }
-        int lineBreaks = 0;
-        for (int i = 0; i < matcher.start(); i++) {
-            if (content.charAt(i) == '\n') {
-                lineBreaks++;
-            }
-        }
-        return lineBreaks + 1;
     }
 
     /**

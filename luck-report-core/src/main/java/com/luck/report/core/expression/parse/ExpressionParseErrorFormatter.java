@@ -21,25 +21,71 @@ public final class ExpressionParseErrorFormatter {
 
     private static final int SNIPPET_RADIUS = 28;
 
+    private static final int EXPRESSION_PREVIEW_MAX = 80;
+
     private ExpressionParseErrorFormatter() {
     }
 
     /**
-     * 将首条语法错误格式化为解析异常
+     * 将首条语法错误格式化为解析异常；参数依次为表达式内容、行号、列号
      *
      * @param source 原始表达式文本，不可为空
      * @param errors 语法错误列表，不可为空
-     * @return 携带行号、列号和出错片段的解析异常
+     * @return 携带表达式内容与行列号的解析异常
      */
     public static ReportParseException toException(String source, List<ExpressionSyntaxError> errors) {
         ExpressionSyntaxError primary = errors.get(0);
         int line = primary.getLine();
         int column = primary.getCharPositionInLine() + 1;
-        String snippet = snippet(source, primary);
+        String near = buildNearText(source, primary);
         if (isStringConcatWithParen(source, primary)) {
-            return new ReportParseException(CODE_CONCAT_PAREN, line, column, snippet);
+            return new ReportParseException(CODE_CONCAT_PAREN, near, line, column);
         }
-        return new ReportParseException(CODE_DEFAULT, line, column, snippet);
+        return new ReportParseException(CODE_DEFAULT, near, line, column);
+    }
+
+    /**
+     * 组装错误详情文本：行内片段非空用片段，否则用表达式预览
+     *
+     * @param source 原始表达式文本，可为空
+     * @param error 首条语法错误，不可为空
+     * @return 非空展示文本；源码与片段皆空时返回空串
+     */
+    private static String buildNearText(String source, ExpressionSyntaxError error) {
+        String piece = snippet(source, error);
+        if (piece != null && !piece.trim().isEmpty() && !isEofToken(piece)) {
+            return piece;
+        }
+        return buildExpressionPreview(source);
+    }
+
+    /**
+     * 生成表达式原文预览，压缩空白并截断过长内容
+     *
+     * @param source 原始表达式文本，可为空
+     * @return 单行预览；源码为空时返回空串
+     */
+    private static String buildExpressionPreview(String source) {
+        if (source == null) {
+            return "";
+        }
+        String preview = source.replace("\r\n", "\n").replace('\r', '\n').trim();
+        preview = preview.replaceAll("\\n+", " ");
+        preview = preview.replaceAll(" +", " ").trim();
+        if (preview.length() > EXPRESSION_PREVIEW_MAX) {
+            return preview.substring(0, EXPRESSION_PREVIEW_MAX) + "...";
+        }
+        return preview;
+    }
+
+    /**
+     * 判断 token 是否为 EOF 占位文本
+     *
+     * @param token token 文本，可为空
+     * @return true 表示是 &lt;EOF&gt;
+     */
+    private static boolean isEofToken(String token) {
+        return "<EOF>".equals(token);
     }
 
     /**
