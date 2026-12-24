@@ -26,6 +26,7 @@ import com.luck.report.web.utils.ReportUtils;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.Token;
 import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -85,9 +86,11 @@ public class DesignerService implements ApplicationContextAware {
         CommonTokenStream tokenStream = new CommonTokenStream(lexer);
         ReportParserParser parser = new ReportParserParser(tokenStream);
         ScriptErrorListener errorListener = new ScriptErrorListener();
+        lexer.removeErrorListeners();
         parser.removeErrorListeners();
+        lexer.addErrorListener(errorListener);
         parser.addErrorListener(errorListener);
-        parser.expression();
+        parser.entry();
         return errorListener.getInfos();
     }
 
@@ -100,10 +103,20 @@ public class DesignerService implements ApplicationContextAware {
         CommonTokenStream tokenStream = new CommonTokenStream(lexer);
         ReportParserParser parser = new ReportParserParser(tokenStream);
         ScriptErrorListener errorListener = new ScriptErrorListener();
+        lexer.removeErrorListeners();
         parser.removeErrorListeners();
+        lexer.addErrorListener(errorListener);
         parser.addErrorListener(errorListener);
         parser.expr();
-        return errorListener.getInfos();
+        List<ErrorInfo> infos = errorListener.getInfos();
+        if (tokenStream.LA(1) != Token.EOF) {
+            Token leftover = tokenStream.LT(1);
+            infos.add(new ErrorInfo(
+                    leftover.getLine(),
+                    leftover.getCharPositionInLine(),
+                    "extraneous input '" + leftover.getText() + "' expecting <EOF>"));
+        }
+        return infos;
     }
 
     /**
