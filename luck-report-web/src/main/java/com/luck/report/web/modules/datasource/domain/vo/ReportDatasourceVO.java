@@ -71,6 +71,11 @@ public class ReportDatasourceVO {
     private String driverClassName;
 
     /**
+     * 连接方式：host-主机拼装URL，url-直接使用完整URL
+     */
+    private String connectMode;
+
+    /**
      * 是否启用
      */
     private Boolean enabled;

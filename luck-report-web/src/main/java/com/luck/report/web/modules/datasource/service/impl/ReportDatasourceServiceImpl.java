@@ -547,6 +547,7 @@ public class ReportDatasourceServiceImpl implements ReportDatasourceService {
                 .username(reportDatasource.getUsername())
                 .connectionUrl(reportDatasource.getConnectionUrl())
                 .driverClassName(reportDatasource.getDriverClassName())
+                .connectMode(reportDatasource.getConnectMode())
                 .enabled(reportDatasource.getEnabled())
                 .testStatus(reportDatasource.getTestStatus())
                 .description(reportDatasource.getDescription())

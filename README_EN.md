@@ -60,7 +60,7 @@ This repository is the backend source of the reporting engine, open-sourced unde
 
 ### 1. Initialize the database
 
-Run the schema script for your database (under `sql/relation/`):
+For a first-time setup, run the full schema script below.
 
 | Database | Script |
 |----------|--------|
@@ -69,7 +69,9 @@ Run the schema script for your database (under `sql/relation/`):
 | Oracle | `sql/relation/oracle/luck_report.sql` |
 | SQL Server | `sql/relation/sqlserver/luck_report.sql` |
 
-Vector-related scripts are under `sql/vector/` (run as needed when enabling the knowledge base).
+For version upgrades, run the incremental scripts under the same directory’s `upgrade/` folder. Scripts are sorted by version and date in ascending order; run only those newer than your current version, in that order.
+
+Vector-related scripts are under `sql/vector/`; run them when enabling the knowledge base.
 
 ### 2. Update configuration
 

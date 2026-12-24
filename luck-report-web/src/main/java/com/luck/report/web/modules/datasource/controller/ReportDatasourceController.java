@@ -508,6 +508,7 @@ public class ReportDatasourceController {
         entity.setPassword(vo.getPassword());
         entity.setConnectionUrl(vo.getConnectionUrl());
         entity.setDriverClassName(vo.getDriverClassName());
+        entity.setConnectMode(vo.getConnectMode());
         entity.setEnabled(vo.getEnabled());
         entity.setDescription(vo.getDescription());
         entity.setCreateBy(vo.getCreateBy());

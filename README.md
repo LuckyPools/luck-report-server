@@ -60,7 +60,7 @@ Luck-Report 内置 **AI 智能助手**，可结合**大模型配置**与**知识
 
 ### 1. 初始化数据库
 
-按所选数据库执行对应建表脚本（脚本位于 `sql/relation/`）：
+首次部署执行全量脚本。
 
 | 数据库 | 脚本 |
 |--------|------|
@@ -69,7 +69,9 @@ Luck-Report 内置 **AI 智能助手**，可结合**大模型配置**与**知识
 | Oracle | `sql/relation/oracle/luck_report.sql` |
 | SQL Server | `sql/relation/sqlserver/luck_report.sql` |
 
-向量库相关脚本见 `sql/vector/`（启用知识库时按需执行）。
+版本升级执行同目录 `upgrade/` 下的增量脚本。脚本按版本号与日期升序排列，只执行高于当前版本的脚本，并按该顺序依次执行。
+
+向量库相关脚本见 `sql/vector/`，启用知识库时按需执行。
 
 ### 2. 修改配置
 
