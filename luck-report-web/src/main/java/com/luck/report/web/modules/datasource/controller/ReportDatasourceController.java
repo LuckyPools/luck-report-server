@@ -110,14 +110,14 @@ public class ReportDatasourceController {
      * 创建数据源
      *
      * @param vo 数据源VO
-     * @return 创建后的数据源VO
+     * @return 新建数据源ID
      */
     @PostMapping("/create")
-    public ResultVO<ReportDatasourceVO> create(@RequestBody ReportDatasourceVO vo) {
+    public ResultVO<String> create(@RequestBody ReportDatasourceVO vo) {
         try {
             ReportDatasource entity = toEntity(vo);
             ReportDatasourceVO created = reportDatasourceService.create(entity);
-            return ResultVOUtils.success("success.datasource.created", created);
+            return ResultVOUtils.success("success.datasource.created", created.getId());
         } catch (ReportBizException e) {
             log.error("创建数据源失败", e);
             return ResultVOUtils.error("error.datasource.createFailed", ReportI18n.messageOf(e));
@@ -129,14 +129,14 @@ public class ReportDatasourceController {
      *
      * @param id 数据源ID
      * @param vo 数据源VO
-     * @return 更新后的数据源VO
+     * @return 操作结果
      */
     @PutMapping("/update/{id}")
-    public ResultVO<ReportDatasourceVO> update(@PathVariable String id, @RequestBody ReportDatasourceVO vo) {
+    public ResultVO<Boolean> update(@PathVariable String id, @RequestBody ReportDatasourceVO vo) {
         try {
             ReportDatasource entity = toEntity(vo);
-            ReportDatasourceVO updated = reportDatasourceService.update(id, entity);
-            return ResultVOUtils.success("success.datasource.updated", updated);
+            reportDatasourceService.update(id, entity);
+            return ResultVOUtils.success("success.datasource.updated", true);
         } catch (ReportBizException e) {
             log.error("更新数据源失败", e);
             return ResultVOUtils.error("error.datasource.updateFailed", ReportI18n.messageOf(e));
@@ -150,10 +150,10 @@ public class ReportDatasourceController {
      * @return 删除结果
      */
     @DeleteMapping("/delete/{id}")
-    public ResultVO<String> delete(@PathVariable String id) {
+    public ResultVO<Boolean> delete(@PathVariable String id) {
         try {
             reportDatasourceService.removeById(id);
-            return ResultVOUtils.success("success.datasource.deleted", ReportI18n.getMessage("success.datasource.deleted"));
+            return ResultVOUtils.success("success.datasource.deleted", true);
         } catch (ReportBizException e) {
             log.error("删除数据源失败", e);
             return ResultVOUtils.error("error.datasource.deleteFailed", ReportI18n.messageOf(e));
@@ -161,10 +161,10 @@ public class ReportDatasourceController {
     }
 
     @DeleteMapping("/batch/delete")
-    public ResultVO<String> deleteBatch(@RequestBody List<String> ids) {
+    public ResultVO<Boolean> deleteBatch(@RequestBody List<String> ids) {
         try {
             reportDatasourceService.removeByIds(ids);
-            return ResultVOUtils.success("success.datasource.deleted", ReportI18n.getMessage("success.datasource.deleted"));
+            return ResultVOUtils.success("success.datasource.deleted", true);
         } catch (ReportBizException e) {
             log.error("批量删除数据源失败", e);
             return ResultVOUtils.error("error.datasource.deleteFailed", ReportI18n.messageOf(e));
@@ -218,11 +218,11 @@ public class ReportDatasourceController {
      * @return 操作结果
      */
     @PostMapping("/enable/{id}")
-    public ResultVO<String> updateEnabledStatus(@PathVariable String id,
-                                               @RequestParam(value = "enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable String id,
+                                                 @RequestParam(value = "enabled") Boolean enabled) {
         try {
             reportDatasourceService.updateEnabledStatus(id, enabled);
-            return ResultVOUtils.success("success.datasource.enabledUpdated", ReportI18n.getMessage("success.datasource.enabledUpdated"));
+            return ResultVOUtils.success("success.datasource.enabledUpdated", true);
         } catch (ReportBizException e) {
             log.error("更新启用状态失败", e);
             return ResultVOUtils.error("error.datasource.enabledFailed", ReportI18n.messageOf(e));
@@ -306,11 +306,11 @@ public class ReportDatasourceController {
      *
      * @param id  数据源ID
      * @param dto 创建逻辑外键DTO
-     * @return 添加后的逻辑外键
+     * @return 新建逻辑外键ID
      */
     @PostMapping("/{id}/logical_relations/create")
-    public ResultVO<LogicalRelation> addLogicalRelation(@PathVariable String id,
-                                                            @Valid @RequestBody CreateLogicalRelationDTO dto) {
+    public ResultVO<String> addLogicalRelation(@PathVariable String id,
+                                               @Valid @RequestBody CreateLogicalRelationDTO dto) {
         try {
             LogicalRelation relation = new LogicalRelation();
             relation.setSourceTableName(dto.getSourceTableName());
@@ -320,7 +320,7 @@ public class ReportDatasourceController {
             relation.setRelationType(dto.getRelationType());
             relation.setDescription(dto.getDescription());
             LogicalRelation created = reportDatasourceService.addLogicalRelation(id, relation);
-            return ResultVOUtils.success("success.datasource.relationCreated", created);
+            return ResultVOUtils.success("success.datasource.relationCreated", created.getId());
         } catch (ReportBizException e) {
             log.error("添加逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationCreateFailed", ReportI18n.messageOf(e));
@@ -333,12 +333,12 @@ public class ReportDatasourceController {
      * @param id         数据源ID
      * @param relationId 逻辑外键ID
      * @param dto        更新逻辑外键DTO
-     * @return 更新后的逻辑外键
+     * @return 操作结果
      */
     @PutMapping("/{id}/logical_relations/update/{relationId}")
-    public ResultVO<LogicalRelation> updateLogicalRelation(@PathVariable String id,
-                                                               @PathVariable String relationId,
-                                                               @RequestBody UpdateLogicalRelationDTO dto) {
+    public ResultVO<Boolean> updateLogicalRelation(@PathVariable String id,
+                                                   @PathVariable String relationId,
+                                                   @RequestBody UpdateLogicalRelationDTO dto) {
         try {
             LogicalRelation relation = new LogicalRelation();
             relation.setSourceTableName(dto.getSourceTableName());
@@ -347,8 +347,8 @@ public class ReportDatasourceController {
             relation.setTargetColumnName(dto.getTargetColumnName());
             relation.setRelationType(dto.getRelationType());
             relation.setDescription(dto.getDescription());
-            LogicalRelation updated = reportDatasourceService.updateLogicalRelation(id, relationId, relation);
-            return ResultVOUtils.success("success.datasource.relationUpdated", updated);
+            reportDatasourceService.updateLogicalRelation(id, relationId, relation);
+            return ResultVOUtils.success("success.datasource.relationUpdated", true);
         } catch (ReportBizException e) {
             log.error("更新逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationUpdateFailed", ReportI18n.messageOf(e));
@@ -363,11 +363,11 @@ public class ReportDatasourceController {
      * @return 删除结果
      */
     @DeleteMapping("/{id}/logical_relations/delete/{relationId}")
-    public ResultVO<String> removeLogicalRelation(@PathVariable String id,
-                                                    @PathVariable String relationId) {
+    public ResultVO<Boolean> removeLogicalRelation(@PathVariable String id,
+                                                   @PathVariable String relationId) {
         try {
             reportDatasourceService.removeLogicalRelation(id, relationId);
-            return ResultVOUtils.success("success.datasource.relationDeleted", ReportI18n.getMessage("success.datasource.relationDeleted"));
+            return ResultVOUtils.success("success.datasource.relationDeleted", true);
         } catch (ReportBizException e) {
             log.error("删除逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationDeleteFailed", ReportI18n.messageOf(e));
@@ -379,14 +379,14 @@ public class ReportDatasourceController {
      *
      * @param id               数据源ID
      * @param logicalRelations 逻辑外键列表
-     * @return 保存后的逻辑外键列表
+     * @return 操作结果
      */
     @PutMapping("/{id}/logical_relations/save")
-    public ResultVO<List<LogicalRelation>> saveLogicalRelations(@PathVariable String id,
-                                                                    @RequestBody List<LogicalRelation> logicalRelations) {
+    public ResultVO<Boolean> saveLogicalRelations(@PathVariable String id,
+                                                  @RequestBody List<LogicalRelation> logicalRelations) {
         try {
-            List<LogicalRelation> saved = reportDatasourceService.saveLogicalRelations(id, logicalRelations);
-            return ResultVOUtils.success("success.datasource.relationsSaved", saved);
+            reportDatasourceService.saveLogicalRelations(id, logicalRelations);
+            return ResultVOUtils.success("success.datasource.relationsSaved", true);
         } catch (ReportBizException e) {
             log.error("批量保存逻辑外键失败", e);
             return ResultVOUtils.error("error.datasource.relationsSaveFailed", ReportI18n.messageOf(e));

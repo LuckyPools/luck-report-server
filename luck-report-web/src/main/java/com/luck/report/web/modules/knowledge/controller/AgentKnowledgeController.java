@@ -57,10 +57,10 @@ public class AgentKnowledgeController {
      * @param content 内容（QA/FAQ类型时使用）
      * @param file 上传的文件（DOCUMENT类型时使用）
      * @param splitterType 分块策略类型
-     * @return 创建的智能体知识
+     * @return 新建智能体知识ID
      */
     @PostMapping(value = "/create")
-    public ResultVO<AgentKnowledgeVO> create(
+    public ResultVO<String> create(
             @RequestParam("title") String title,
             @RequestParam("type") String type,
             @RequestParam(value = "question", required = false) String question,
@@ -80,7 +80,7 @@ public class AgentKnowledgeController {
 
         try {
             AgentKnowledgeVO knowledge = agentKnowledgeService.create(dto);
-            return ResultVOUtils.success("success.knowledge.agentCreated", knowledge);
+            return ResultVOUtils.success("success.knowledge.agentCreated", knowledge.getId());
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
@@ -91,13 +91,13 @@ public class AgentKnowledgeController {
      *
      * @param id 智能体知识ID
      * @param updateDTO 更新智能体知识DTO
-     * @return 更新的智能体知识
+     * @return 操作结果
      */
     @PutMapping("/update/{id}")
-    public ResultVO<AgentKnowledgeVO> update(@PathVariable("id") String id, @RequestBody UpdateAgentKnowledgeDTO updateDTO) {
+    public ResultVO<Boolean> update(@PathVariable("id") String id, @RequestBody UpdateAgentKnowledgeDTO updateDTO) {
         try {
-            AgentKnowledgeVO knowledge = agentKnowledgeService.update(id, updateDTO);
-            return ResultVOUtils.success("success.knowledge.agentUpdated", knowledge);
+            agentKnowledgeService.update(id, updateDTO);
+            return ResultVOUtils.success("success.knowledge.agentUpdated", true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
@@ -108,13 +108,13 @@ public class AgentKnowledgeController {
      *
      * @param id 智能体知识ID
      * @param enabled 是否生效
-     * @return 更新的智能体知识
+     * @return 操作结果
      */
     @PostMapping("/enable/{id}")
-    public ResultVO<AgentKnowledgeVO> updateEnabledStatus(@PathVariable("id") String id, @RequestParam(value = "enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable("id") String id, @RequestParam(value = "enabled") Boolean enabled) {
         try {
-            AgentKnowledgeVO knowledge = agentKnowledgeService.updateEnabledStatus(id, enabled);
-            return ResultVOUtils.success("success.knowledge.agentUpdated", knowledge);
+            agentKnowledgeService.updateEnabledStatus(id, enabled);
+            return ResultVOUtils.success("success.knowledge.agentUpdated", true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
@@ -181,23 +181,23 @@ public class AgentKnowledgeController {
     }
 
     @PutMapping("/{id}/chunks/update/{vectorId}")
-    public ResultVO<KnowledgeChunkVO> updateChunk(@PathVariable("id") String id,
-                                                  @PathVariable("vectorId") String vectorId,
-                                                  @Valid @RequestBody UpdateKnowledgeChunkDTO dto) {
+    public ResultVO<Boolean> updateChunk(@PathVariable("id") String id,
+                                         @PathVariable("vectorId") String vectorId,
+                                         @Valid @RequestBody UpdateKnowledgeChunkDTO dto) {
         try {
-            return ResultVOUtils.success("success.knowledge.agentUpdated",
-                    agentKnowledgeService.updateChunk(id, vectorId, dto));
+            agentKnowledgeService.updateChunk(id, vectorId, dto);
+            return ResultVOUtils.success("success.knowledge.agentUpdated", true);
         } catch (ReportBizException | IllegalArgumentException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
     }
 
     @DeleteMapping("/{id}/chunks/delete/{vectorId}")
-    public ResultVO<Void> removeChunk(@PathVariable("id") String id,
-                                      @PathVariable("vectorId") String vectorId) {
+    public ResultVO<Boolean> removeChunk(@PathVariable("id") String id,
+                                         @PathVariable("vectorId") String vectorId) {
         try {
             agentKnowledgeService.removeChunk(id, vectorId);
-            return ResultVOUtils.success("success.knowledge.agentDeleted", null);
+            return ResultVOUtils.success("success.knowledge.agentDeleted", true);
         } catch (ReportBizException | IllegalArgumentException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }

@@ -72,13 +72,12 @@ public class ModelConfigController {
      * 新增模型配置
      *
      * @param config ModelConfigDTO对象
-     * @return ResultVO操作结果
+     * @return 新建模型配置ID
      */
     @PostMapping("/create")
     public ResultVO<String> add(@Valid @RequestBody ModelConfigDTO config) {
         try {
-            modelConfigDataService.create(config);
-            return ResultVOUtils.success("success.model.saved", ReportI18n.getMessage("success.model.saved"));
+            return ResultVOUtils.success("success.model.saved", modelConfigDataService.create(config));
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.saveFailed", ReportI18n.messageOf(e));
         }
@@ -88,15 +87,15 @@ public class ModelConfigController {
      * 更新模型配置
      *
      * @param config ModelConfigDTO对象
-     * @return ResultVO操作结果
+     * @return 操作结果
      */
     @PutMapping("/update/{id}")
-    public ResultVO<String> update(@PathVariable String id,
-                                   @Valid @RequestBody ModelConfigDTO config) {
+    public ResultVO<Boolean> update(@PathVariable String id,
+                                    @Valid @RequestBody ModelConfigDTO config) {
         try {
             config.setId(id);
             modelConfigDataService.update(config);
-            return ResultVOUtils.success("success.model.updated", ReportI18n.getMessage("success.model.updated"));
+            return ResultVOUtils.success("success.model.updated", true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.updateFailed", ReportI18n.messageOf(e));
         }
@@ -106,23 +105,23 @@ public class ModelConfigController {
      * 删除模型配置
      *
      * @param id 配置ID
-     * @return ResultVO操作结果
+     * @return 操作结果
      */
     @DeleteMapping("/delete/{id}")
-    public ResultVO<String> delete(@PathVariable String id) {
+    public ResultVO<Boolean> delete(@PathVariable String id) {
         try {
             modelConfigDataService.removeById(id);
-            return ResultVOUtils.success("success.model.deleted", ReportI18n.getMessage("success.model.deleted"));
+            return ResultVOUtils.success("success.model.deleted", true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.deleteFailed", ReportI18n.messageOf(e));
         }
     }
 
     @DeleteMapping("/batch/delete")
-    public ResultVO<String> deleteBatch(@RequestBody List<String> ids) {
+    public ResultVO<Boolean> deleteBatch(@RequestBody List<String> ids) {
         try {
             modelConfigDataService.removeByIds(ids);
-            return ResultVOUtils.success("success.model.deleted", ReportI18n.getMessage("success.model.deleted"));
+            return ResultVOUtils.success("success.model.deleted", true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.model.deleteFailed", ReportI18n.messageOf(e));
         }
@@ -133,18 +132,18 @@ public class ModelConfigController {
      *
      * @param id      配置ID
      * @param enabled 是否启用
-     * @return ResultVO操作结果
+     * @return 操作结果
      */
     @PostMapping("/enable/{id}")
-    public ResultVO<String> updateEnabledStatus(@PathVariable String id,
-                                                @RequestParam(value = "enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable String id,
+                                                 @RequestParam(value = "enabled") Boolean enabled) {
         try {
             if (Boolean.TRUE.equals(enabled)) {
                 modelConfigDataService.enable(id);
-                return ResultVOUtils.success("success.model.enabled", ReportI18n.getMessage("success.model.enabled"));
+                return ResultVOUtils.success("success.model.enabled", true);
             }
             modelConfigDataService.disable(id);
-            return ResultVOUtils.success("success.model.disabled", ReportI18n.getMessage("success.model.disabled"));
+            return ResultVOUtils.success("success.model.disabled", true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error(
                     Boolean.TRUE.equals(enabled) ? "error.model.enableFailed" : "error.model.disableFailed",

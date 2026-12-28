@@ -43,7 +43,7 @@ public class BusinessKnowledgeController {
     }
 
     @PostMapping(value = "/create")
-    public ResultVO<BusinessKnowledgeVO> create(
+    public ResultVO<String> create(
             @RequestParam("title") String title,
             @RequestParam("type") String type,
             @RequestParam(value = "question", required = false) String question,
@@ -63,29 +63,29 @@ public class BusinessKnowledgeController {
 
         try {
             BusinessKnowledgeVO knowledge = businessKnowledgeService.create(dto);
-            return ResultVOUtils.success("success.knowledge.bizCreated", knowledge);
+            return ResultVOUtils.success("success.knowledge.bizCreated", knowledge.getId());
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
     }
 
     @PutMapping("/update/{id}")
-    public ResultVO<BusinessKnowledgeVO> update(@PathVariable("id") String id,
-                                                         @RequestBody UpdateBusinessKnowledgeDTO updateDTO) {
+    public ResultVO<Boolean> update(@PathVariable("id") String id,
+                                    @RequestBody UpdateBusinessKnowledgeDTO updateDTO) {
         try {
-            BusinessKnowledgeVO knowledge = businessKnowledgeService.update(id, updateDTO);
-            return ResultVOUtils.success("success.knowledge.bizUpdated", knowledge);
+            businessKnowledgeService.update(id, updateDTO);
+            return ResultVOUtils.success("success.knowledge.bizUpdated", true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
     }
 
     @PostMapping("/enable/{id}")
-    public ResultVO<BusinessKnowledgeVO> updateEnabledStatus(@PathVariable("id") String id,
-                                                                @RequestParam(value = "enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable("id") String id,
+                                                 @RequestParam(value = "enabled") Boolean enabled) {
         try {
-            BusinessKnowledgeVO knowledge = businessKnowledgeService.updateEnabledStatus(id, enabled);
-            return ResultVOUtils.success("success.knowledge.bizStatusUpdated", knowledge);
+            businessKnowledgeService.updateEnabledStatus(id, enabled);
+            return ResultVOUtils.success("success.knowledge.bizStatusUpdated", true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
@@ -134,23 +134,23 @@ public class BusinessKnowledgeController {
     }
 
     @PutMapping("/{id}/chunks/update/{vectorId}")
-    public ResultVO<KnowledgeChunkVO> updateChunk(@PathVariable("id") String id,
-                                                  @PathVariable("vectorId") String vectorId,
-                                                  @Valid @RequestBody UpdateKnowledgeChunkDTO dto) {
+    public ResultVO<Boolean> updateChunk(@PathVariable("id") String id,
+                                         @PathVariable("vectorId") String vectorId,
+                                         @Valid @RequestBody UpdateKnowledgeChunkDTO dto) {
         try {
-            return ResultVOUtils.success("success.knowledge.bizUpdated",
-                    businessKnowledgeService.updateChunk(id, vectorId, dto));
+            businessKnowledgeService.updateChunk(id, vectorId, dto);
+            return ResultVOUtils.success("success.knowledge.bizUpdated", true);
         } catch (ReportBizException | IllegalArgumentException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
     }
 
     @DeleteMapping("/{id}/chunks/delete/{vectorId}")
-    public ResultVO<Void> removeChunk(@PathVariable("id") String id,
-                                      @PathVariable("vectorId") String vectorId) {
+    public ResultVO<Boolean> removeChunk(@PathVariable("id") String id,
+                                         @PathVariable("vectorId") String vectorId) {
         try {
             businessKnowledgeService.removeChunk(id, vectorId);
-            return ResultVOUtils.success("success.knowledge.bizDeleted", null);
+            return ResultVOUtils.success("success.knowledge.bizDeleted", true);
         } catch (ReportBizException | IllegalArgumentException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }

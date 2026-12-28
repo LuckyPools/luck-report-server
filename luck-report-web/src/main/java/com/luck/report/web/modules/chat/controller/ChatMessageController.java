@@ -81,9 +81,9 @@ public class ChatMessageController {
      * @return 操作结果
      */
     @DeleteMapping("/{sessionId}/messages/delete/{id}")
-    public ResultVO<Void> removeById(@PathVariable String sessionId,
+    public ResultVO<Boolean> removeById(@PathVariable String sessionId,
                                         @PathVariable String id) {
         chatMessageService.removeById(id);
-        return ResultVOUtils.<Void>success("success.chat.messageDeleted", null);
+        return ResultVOUtils.success("success.chat.messageDeleted", true);
     }
 }

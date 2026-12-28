@@ -78,12 +78,13 @@ public class ReportDatasetController {
      * 创建公共数据集
      *
      * @param dto 保存参数
-     * @return 创建后的公共数据集VO
+     * @return 新建公共数据集ID
      */
     @PostMapping("/create")
-    public ResultVO<ReportDatasetVO> create(@Valid @RequestBody ReportDatasetSaveDTO dto) {
+    public ResultVO<String> create(@Valid @RequestBody ReportDatasetSaveDTO dto) {
         try {
-            return ResultVOUtils.success("success.dataset.created", reportDatasetService.create(dto));
+            ReportDatasetVO created = reportDatasetService.create(dto);
+            return ResultVOUtils.success("success.dataset.created", created.getId());
         } catch (ReportBizException e) {
             log.error("创建公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.createFailed", ReportI18n.messageOf(e));
@@ -95,12 +96,13 @@ public class ReportDatasetController {
      *
      * @param id  公共数据集ID
      * @param dto 保存参数
-     * @return 更新后的公共数据集VO
+     * @return 操作结果
      */
     @PutMapping("/update/{id}")
-    public ResultVO<ReportDatasetVO> update(@PathVariable String id, @Valid @RequestBody ReportDatasetSaveDTO dto) {
+    public ResultVO<Boolean> update(@PathVariable String id, @Valid @RequestBody ReportDatasetSaveDTO dto) {
         try {
-            return ResultVOUtils.success("success.dataset.updated", reportDatasetService.update(id, dto));
+            reportDatasetService.update(id, dto);
+            return ResultVOUtils.success("success.dataset.updated", true);
         } catch (ReportBizException e) {
             log.error("更新公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.updateFailed", ReportI18n.messageOf(e));
@@ -114,10 +116,10 @@ public class ReportDatasetController {
      * @return 删除结果
      */
     @DeleteMapping("/delete/{id}")
-    public ResultVO<String> delete(@PathVariable String id) {
+    public ResultVO<Boolean> delete(@PathVariable String id) {
         try {
             reportDatasetService.removeById(id);
-            return ResultVOUtils.success("success.dataset.deleted", ReportI18n.getMessage("success.dataset.deleted"));
+            return ResultVOUtils.success("success.dataset.deleted", true);
         } catch (ReportBizException e) {
             log.error("删除公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.deleteFailed", ReportI18n.messageOf(e));
@@ -125,10 +127,10 @@ public class ReportDatasetController {
     }
 
     @DeleteMapping("/batch/delete")
-    public ResultVO<String> deleteBatch(@RequestBody List<String> ids) {
+    public ResultVO<Boolean> deleteBatch(@RequestBody List<String> ids) {
         try {
             reportDatasetService.removeByIds(ids);
-            return ResultVOUtils.success("success.dataset.deleted", ReportI18n.getMessage("success.dataset.deleted"));
+            return ResultVOUtils.success("success.dataset.deleted", true);
         } catch (ReportBizException e) {
             log.error("批量删除公共数据集失败", e);
             return ResultVOUtils.error("error.dataset.deleteFailed", ReportI18n.messageOf(e));
@@ -143,10 +145,10 @@ public class ReportDatasetController {
      * @return 操作结果
      */
     @PostMapping("/enable/{id}")
-    public ResultVO<String> updateEnabledStatus(@PathVariable String id, @RequestParam(value = "enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable String id, @RequestParam(value = "enabled") Boolean enabled) {
         try {
             reportDatasetService.updateEnabledStatus(id, enabled);
-            return ResultVOUtils.success("success.dataset.enabledUpdated", ReportI18n.getMessage("success.dataset.enabledUpdated"));
+            return ResultVOUtils.success("success.dataset.enabledUpdated", true);
         } catch (ReportBizException e) {
             log.error("更新公共数据集启用状态失败", e);
             return ResultVOUtils.error("error.dataset.enabledFailed", ReportI18n.messageOf(e));

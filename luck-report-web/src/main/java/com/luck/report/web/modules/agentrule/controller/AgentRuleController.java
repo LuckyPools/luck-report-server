@@ -59,12 +59,13 @@ public class AgentRuleController {
      * 创建规则
      *
      * @param dto 规则 DTO
-     * @return 创建后的规则
+     * @return 新建规则ID
      */
     @PostMapping("/create")
-    public ResultVO<AgentRuleDTO> create(@Valid @RequestBody AgentRuleDTO dto) {
+    public ResultVO<String> create(@Valid @RequestBody AgentRuleDTO dto) {
         try {
-            return ResultVOUtils.success("success.agentRule.saved", agentRuleService.create(dto));
+            AgentRuleDTO created = agentRuleService.create(dto);
+            return ResultVOUtils.success("success.agentRule.saved", created.getId());
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.saveFailed", ReportI18n.messageOf(e));
         }
@@ -75,13 +76,14 @@ public class AgentRuleController {
      *
      * @param id 规则ID
      * @param dto 规则 DTO
-     * @return 更新后的规则
+     * @return 操作结果
      */
     @PutMapping("/update/{id}")
-    public ResultVO<AgentRuleDTO> update(@PathVariable("id") String id,
-                                         @Valid @RequestBody AgentRuleDTO dto) {
+    public ResultVO<Boolean> update(@PathVariable("id") String id,
+                                    @Valid @RequestBody AgentRuleDTO dto) {
         try {
-            return ResultVOUtils.success("success.agentRule.updated", agentRuleService.update(id, dto));
+            agentRuleService.update(id, dto);
+            return ResultVOUtils.success("success.agentRule.updated", true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error("error.agentRule.updateFailed", ReportI18n.messageOf(e));
         }
@@ -92,15 +94,15 @@ public class AgentRuleController {
      *
      * @param id 规则ID
      * @param enabled 是否生效
-     * @return 更新后的规则
+     * @return 操作结果
      */
     @PostMapping("/enable/{id}")
-    public ResultVO<AgentRuleDTO> updateEnabledStatus(@PathVariable("id") String id,
-                                                      @RequestParam("enabled") Boolean enabled) {
+    public ResultVO<Boolean> updateEnabledStatus(@PathVariable("id") String id,
+                                                 @RequestParam("enabled") Boolean enabled) {
         try {
-            AgentRuleDTO rule = agentRuleService.updateEnabledStatus(id, enabled);
+            agentRuleService.updateEnabledStatus(id, enabled);
             String key = Boolean.TRUE.equals(enabled) ? "success.agentRule.enabled" : "success.agentRule.disabled";
-            return ResultVOUtils.success(key, rule);
+            return ResultVOUtils.success(key, true);
         } catch (ReportBizException e) {
             return ResultVOUtils.error(
                     Boolean.TRUE.equals(enabled) ? "error.agentRule.enableFailed" : "error.agentRule.disableFailed",

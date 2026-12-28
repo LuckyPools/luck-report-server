@@ -193,7 +193,7 @@ public class ModelConfigDataServiceImpl implements ModelConfigDataService {
      * @param dto ModelConfigDTO对象
      */
     @Override
-    public void create(ModelConfigDTO dto) {
+    public String create(ModelConfigDTO dto) {
         clean(dto);
         ModelConfig entity = ModelConfigConverter.toEntity(dto);
         entity.setId(SnowflakeIdGenerator.generateId());
@@ -206,6 +206,7 @@ public class ModelConfigDataServiceImpl implements ModelConfigDataService {
         modelConfigMapper.insert(entity);
         clearModelConfigCache();
         log.info("新增模型配置: id={}, modelName={}", entity.getId(), dto.getModelName());
+        return entity.getId();
     }
 
     /**

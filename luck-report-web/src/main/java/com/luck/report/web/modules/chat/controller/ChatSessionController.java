@@ -48,13 +48,13 @@ public class ChatSessionController {
      * 创建新会话
      *
      * @param title 可选，会话标题
-     * @return 新建的会话实体
+     * @return 新建会话ID
      */
     @PostMapping("/create")
-    public ResultVO<ChatSession> create(@RequestParam(value = "title", required = false) String title) {
+    public ResultVO<String> create(@RequestParam(value = "title", required = false) String title) {
         String userId = resolveCurrentUserId();
         ChatSession session = chatSessionService.create(title, userId);
-        return ResultVOUtils.success("success.chat.sessionCreated", session);
+        return ResultVOUtils.success("success.chat.sessionCreated", session.getId());
     }
 
     /**
@@ -65,14 +65,14 @@ public class ChatSessionController {
      * @return 操作结果
      */
     @PostMapping("/{sessionId}/rename")
-    public ResultVO<Void> renameSession(
+    public ResultVO<Boolean> renameSession(
             @PathVariable String sessionId,
             @RequestParam("title") String title) {
         if (!StringUtils.hasText(title)) {
             return ResultVOUtils.error("error.chat.titleEmpty");
         }
         chatSessionService.renameSession(sessionId, title.trim());
-        return ResultVOUtils.<Void>success("success.chat.renamed", null);
+        return ResultVOUtils.success("success.chat.renamed", true);
     }
 
     /**
@@ -83,15 +83,15 @@ public class ChatSessionController {
      * @return 操作结果
      */
     @PostMapping("/{sessionId}/pin")
-    public ResultVO<Void> pinSession(
+    public ResultVO<Boolean> pinSession(
             @PathVariable String sessionId,
             @RequestParam("pinned") Boolean pinned) {
         if (pinned == null) {
             return ResultVOUtils.error("error.chat.pinnedEmpty");
         }
         chatSessionService.pinSession(sessionId, pinned);
-        return ResultVOUtils.<Void>success(
-                Boolean.TRUE.equals(pinned) ? "success.chat.pinned" : "success.chat.unpinned", null);
+        return ResultVOUtils.success(
+                Boolean.TRUE.equals(pinned) ? "success.chat.pinned" : "success.chat.unpinned", true);
     }
 
     /**
@@ -101,9 +101,9 @@ public class ChatSessionController {
      * @return 操作结果
      */
     @DeleteMapping("/delete/{sessionId}")
-    public ResultVO<Void> removeById(@PathVariable String sessionId) {
+    public ResultVO<Boolean> removeById(@PathVariable String sessionId) {
         chatSessionService.removeById(sessionId);
-        return ResultVOUtils.<Void>success("success.chat.sessionDeleted", null);
+        return ResultVOUtils.success("success.chat.sessionDeleted", true);
     }
 
     /**

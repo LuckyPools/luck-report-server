@@ -74,12 +74,12 @@ public class ReportRoleController {
      * 保存某角色在某 provider 下的报表绑定（覆盖式物理删+插，可选 '*' 通配）
      */
     @PostMapping("/bindings/save")
-    public ResultVO<Void> saveBindings(@Valid @RequestBody ReportRoleBindingDTO req) {
+    public ResultVO<Boolean> saveBindings(@Valid @RequestBody ReportRoleBindingDTO req) {
         try {
             roleDataService.saveRoleBindings(req.getRoleCode(), req.getRoleName(),
                     req.getProvider(), req.getReportPaths(),
                     req.isHasAll(), req.getOperator());
-            return ResultVO.success();
+            return ResultVO.success(true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }
@@ -89,10 +89,10 @@ public class ReportRoleController {
      * 物理删除某角色全部绑定（含 '*'）
      */
     @DeleteMapping("/bindings/delete/{roleCode}")
-    public ResultVO<Void> delete(@PathVariable String roleCode) {
+    public ResultVO<Boolean> delete(@PathVariable String roleCode) {
         try {
             roleDataService.removeByRoleCode(roleCode);
-            return ResultVO.success();
+            return ResultVO.success(true);
         } catch (ReportBizException e) {
             return ResultVO.error(ReportI18n.messageOf(e));
         }

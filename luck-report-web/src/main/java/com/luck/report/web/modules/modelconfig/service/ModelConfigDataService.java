@@ -65,8 +65,9 @@ public interface ModelConfigDataService {
      * 新增模型配置
      *
      * @param dto ModelConfigDTO对象
+     * @return 新建模型配置ID
      */
-    void create(ModelConfigDTO dto);
+    String create(ModelConfigDTO dto);
 
     /**
      * 更新模型配置到数据库(不处理热切换)
